@@ -23,6 +23,7 @@ npm run typecheck
 | Profile, experience, systems, skills, press (portfolio **and** CV) | `src/content/profile.ts` |
 | UI text in each language | `src/i18n/dictionaries/{en,es,ko}.ts` |
 | Blog posts | `content/posts/<slug>/{en,es,ko}.md` |
+| Letter that opens the blog (“Hello, World!”) | `content/blog-intro/{en,es,ko}.md` |
 | Blueprint diagram renderer | `src/lib/blueprint.ts` |
 | Markdown pipeline | `src/lib/markdown.ts` |
 | Pages | `src/app/[lang]/…` (home, `blog`, `blog/[slug]`, `cv`, `feed.xml`) |

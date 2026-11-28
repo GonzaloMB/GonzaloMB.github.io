@@ -217,6 +217,12 @@ export async function renderMarkdown(source: string, opts: { figureLabel: string
   return { html: String(file), toc };
 }
 
+/** Short prose (bold, italics, links) without the drawing pipeline. */
+export async function renderProse(source: string) {
+  const file = await unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeStringify).process(source);
+  return String(file);
+}
+
 /** Plain-text excerpt for cards and meta descriptions when a post has no explicit summary. */
 export function excerpt(markdown: string, max = 180): string {
   const text = markdown

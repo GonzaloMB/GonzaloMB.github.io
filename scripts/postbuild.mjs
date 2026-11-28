@@ -8,7 +8,7 @@ const SITE = "https://gonzalomb.github.io";
 
 /** Jekyll permalink (/:year/:month/:day/:title.html, date from front matter) → new path. */
 const LEGACY = {
-  "/2024/10/18/HelloWorld": "/en/blog/hello-world/",
+  "/2024/10/18/HelloWorld": "/en/blog/",
   "/2024/10/19/CV": "/en/cv/",
   "/2024/10/28/ssr&csr": "/en/blog/ssr-vs-csr/",
   "/2024/11/03/InheritanceJS": "/en/blog/inheritance-js/",

@@ -113,7 +113,13 @@ const es: Dictionary = {
   },
   blog: {
     kicker: "registro de planos",
-    intro: "Notas técnicas, cada una dibujada como una lámina: secciones numeradas, especificaciones y figuras. Casi todo sale de proyectos reales.",
+    notesTitle: "notas generales",
+    notes: [
+      "Cada nota se dibuja como un plano: secciones numeradas, especificaciones y figuras.",
+      "Casi todo sale de proyectos reales: arquitectura cloud, microservicios, SAP e IA.",
+      "Disponible en inglés, español y coreano.",
+    ],
+    rss: "Síguelo por RSS",
     search: "filtra por título, etiqueta o fecha",
     count: "{n} planos",
     noResults: "Ningún plano coincide con «{q}».",

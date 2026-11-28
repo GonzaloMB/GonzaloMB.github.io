@@ -111,7 +111,13 @@ const en = {
   },
   blog: {
     kicker: "drawing register",
-    intro: "Technical notes, each one drawn as a sheet: numbered sections, specs and figures. Most of it comes from real projects.",
+    notesTitle: "general notes",
+    notes: [
+      "Each note is drawn as a sheet: numbered sections, specs and figures.",
+      "Most of it comes from real projects: cloud architecture, microservices, SAP and AI.",
+      "Available in English, Spanish and Korean.",
+    ],
+    rss: "Follow along via RSS",
     search: "filter by title, tag or date",
     count: "{n} drawings",
     noResults: "No drawing matches “{q}”.",

@@ -3,7 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { defaultLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { excerpt, renderMarkdown, type TocEntry } from "./markdown";
+import { excerpt, renderMarkdown, renderProse, type TocEntry } from "./markdown";
 
 /**
  * content/posts/<slug>/en.md is the original and owns date and tags.
@@ -110,4 +110,12 @@ export async function getPost(slug: string, lang: Locale): Promise<Post | null> 
     prev: posts[index + 1] ?? null,
     next: posts[index - 1] ?? null,
   };
+}
+
+/** The letter that opens the drawing register: content/blog-intro/<lang>.md, falling back to English. */
+export async function getBlogIntro(lang: Locale): Promise<{ title: string; html: string }> {
+  const dir = path.join(process.cwd(), "content", "blog-intro");
+  const file = [lang, defaultLocale].map((l) => path.join(dir, `${l}.md`)).find((f) => fs.existsSync(f))!;
+  const { data, content } = matter(fs.readFileSync(file, "utf8"));
+  return { title: String(data.title ?? ""), html: await renderProse(content) };
 }

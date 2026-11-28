@@ -96,13 +96,95 @@
   letter-spacing: -0.035em;
 }
 
-.indexIntro {
+/* register intro: a short letter beside the sheet's general notes */
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.hello {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--bp-cyan);
+}
+
+.letterBody {
   max-width: 60ch;
-  margin-top: 18px;
+  margin-top: 14px;
   font-family: var(--font-sans-stack);
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--bp-dim);
+  text-wrap: pretty;
+}
+
+.letterBody p + p {
+  margin-top: 14px;
+}
+
+.letterBody strong {
+  font-weight: 500;
+  color: var(--bp-ink);
+}
+
+.signoff {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--bp-cyan);
+}
+
+.notes {
+  border: 1px solid var(--bp-line-strong);
+  padding: 14px 16px 16px;
+}
+
+.notesTitle {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bp-line);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bp-dim);
+}
+
+.notesList {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: note;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--bp-ink);
+}
+
+.notesList li {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  counter-increment: note;
+}
+
+.notesList li::before {
+  content: counter(note) ".";
+  color: var(--bp-cyan);
+}
+
+.notesList a {
+  color: var(--bp-cyan);
+  text-decoration: underline;
+  text-decoration-color: var(--bp-line);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .introGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .filterRow {

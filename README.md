@@ -1,38 +1,84 @@
-# 🕹️ **BLOG ??? really ??** 🕹️
----
+# gonzalomb.github.io
 
-## 🛠️ **What is this all about?**
+Portfolio, CV and engineering notes of Gonzalo Meana Balseiro, cloud architect and full-stack engineer.
+Terminal on the outside, blueprints on the inside. English, Spanish and Korean.
 
-This repo holds the core for my **personal blog**, where I'll be sharing:
+Next.js (App Router, static export) · React · TypeScript · Motion · unified/remark/rehype · Shiki. Deployed to GitHub Pages.
 
-- 📰 **Tech News**: Stay up-to-date with the coolest tech trends!
-- 💡 **Ideas**: A wild ride through creative projects and random thoughts.
-- 📚 **Tutorials**: Some quick and easy guides to help you with coding or hacking stuff.
-- 🤖 **Curiosities**: Weird facts, cool discoveries, and everything in between.
+## Run it
 
-All things tech, all things cool.
+```bash
+nvm use          # Node 24
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in out/, plus redirects for the old Jekyll URLs
+npm start        # serve out/ locally
+npm run typecheck
+```
 
----
+## Where things live
 
-## 🚀 **The Vision**
+| What | Where |
+| --- | --- |
+| Profile, experience, systems, skills, press (portfolio **and** CV) | `src/content/profile.ts` |
+| UI text in each language | `src/i18n/dictionaries/{en,es,ko}.ts` |
+| Blog posts | `content/posts/<slug>/{en,es,ko}.md` |
+| Blueprint diagram renderer | `src/lib/blueprint.ts` |
+| Markdown pipeline | `src/lib/markdown.ts` |
+| Pages | `src/app/[lang]/…` (home, `blog`, `blog/[slug]`, `cv`, `feed.xml`) |
 
-Ever felt the urge to build something just for the love of it?  
-That’s exactly what this blog is: a passion project, an evolving journey into coding, technology, and ideas that spark creativity. 💾
+Every page exists under `/en/`, `/es/` and `/ko/`. The root `/` sends visitors to their language.
 
-Whether it's diving into a new framework, finding clever solutions, or just sharing what I’ve learned – this blog is here to document the adventure.
+## Write a post
 
----
+1. Create `content/posts/<slug>/en.md`. The folder name is the URL: `/en/blog/<slug>/`.
+2. Add front matter. `en.md` owns the date and tags:
 
-## 👾 **Stay Tuned!**
-
-- 💬 Have an idea? Drop it in the issues section!
-- 🤔 Curious about something? Feel free to ask!
-
-### 📟 "It's dangerous to code alone! Take this:"
-
-1. Clone this repo and keep up with my blog progress:
-   ```bash
-   
-   git clone https://github.com/GonzaloMB/GonzaloMB.git
-
+   ```markdown
+   ---
+   title: "NATS | When, Why and How"
+   date: 2025-10-13
+   tags: ["nats", "microservices"]
+   summary: "One or two sentences for cards, the RSS feed and meta descriptions."
+   ---
    ```
+
+3. Write Markdown (GFM). `##` headings are numbered like drawing sections (1.0, 2.0…) and listed in the sheet index. If you number them yourself (`## 1. Setup`), that number is kept.
+4. Translations are optional. Add `es.md` and/or `ko.md` with `title`, `summary` and the translated body. A missing translation falls back to English with a notice.
+
+Drawing numbers (GMB-001, GMB-002…) follow publication order.
+
+### Architecture drawings
+
+A ```` ```blueprint ```` fence becomes a numbered SVG figure, drawn on a grid with routed connectors:
+
+````markdown
+```blueprint title="Request path"
+group 1,0 2x2 "Azure"
+node user 0,0 "client" actor
+node api  1,0 "FastAPI" "gateway"
+node db   1,1 "Postgres" "orders" db
+node llm  2,0 "LLM" "answers" model
+edge user -> api
+edge api <-> db "SQL"
+edge api -> llm
+```
+````
+
+- `node <id> <col>,<row> "<label>" ["<sub>"] [kind] [w=<cells>]`. The kinds are `actor`, `app`, `service`, `agent`, `model`, `db`, `vector`, `queue`, `ext`, `doc` and `layer`. A `layer` node takes a third string as a right-aligned tag.
+- `group <col>,<row> <w>x<h> "<label>" [inner]` draws a dashed boundary, such as a cloud, a cluster or a namespace.
+- `edge <a> -> <b> ["<label>"] [h|v]` connects two nodes. The operators are `->`, `<->`, `-->` and `<-->` (two dashes give a dashed line). Use `h`/`v` to choose which way an elbow bends.
+- Keep drawings to three columns. The build warns when a label does not fit its box.
+
+The same DSL draws the schematics in the Systems section (`diagram` in `src/content/profile.ts`).
+
+A ```` ```diagram ```` fence still works for plain ASCII art.
+
+## CV
+
+`/en/cv/`, `/es/cv/` and `/ko/cv/` render the same data as the portfolio on an A4 sheet. Press **Print / save as PDF** and pick “Save as PDF”. The file is named `Gonzalo_Meana_Balseiro_CV_<LANG>`.
+
+## Deploy
+
+`.github/workflows/deploy.yml` builds and publishes `out/` to GitHub Pages on every push to `main`.
+In the repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**.

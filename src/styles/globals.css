@@ -1,0 +1,226 @@
+/* ───────────────────────── tokens ───────────────────────── */
+
+:root {
+  color-scheme: dark;
+
+  /* terminal: near-black with a green cast, one phosphor accent used sparingly */
+  --t-bg: #050806;
+  --t-bg-raised: #0a0f0c;
+  --t-line: #16201a;
+  --t-line-strong: #253329;
+  --t-ink: #d3dfd5;
+  --t-dim: #7f8f83;
+  --t-faint: #4b5a50;
+  --t-accent: #5cf08f;
+  --t-accent-dim: #2a7a49;
+  --t-accent-wash: rgb(92 240 143 / 0.1);
+
+  /* blueprint: prussian blue paper, white ink, cyan for annotations */
+  --bp-bg: #0b2748;
+  --bp-bg-deep: #071a33;
+  --bp-grid: rgb(150 190 240 / 0.07);
+  --bp-grid-major: rgb(150 190 240 / 0.14);
+  --bp-line: rgb(190 215 245 / 0.26);
+  --bp-line-strong: rgb(214 230 250 / 0.62);
+  --bp-ink: #e6effb;
+  --bp-dim: #9db4d3;
+  --bp-cyan: #7cc4ff;
+  --bp-warm: #f2d28b;
+
+  --font-mono-stack: var(--font-mono), var(--font-kr), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans-stack: var(--font-sans), var(--font-kr), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* motion: strong custom curves, never ease-in for UI */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --gutter: clamp(16px, 4vw, 40px);
+  --max: 1180px;
+  --header-h: 56px;
+}
+
+/* ───────────────────────── reset ───────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--t-bg);
+  color: var(--t-ink);
+  font-family: var(--font-mono-stack);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+pre,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+/* zero specificity so component classes can set their own padding */
+:where(ul, ol)[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+::selection {
+  background: var(--t-accent);
+  color: var(--t-bg);
+}
+
+:focus-visible {
+  outline: 1px dashed var(--t-accent);
+  outline-offset: 3px;
+}
+
+/* ───────────────────────── utilities ───────────────────────── */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--t-accent);
+  color: var(--t-bg);
+  transform: translateY(-160%);
+  transition: transform 160ms var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pressable things answer the press. */
+.pressable {
+  transition: transform 160ms var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* ───────────────────────── reveal on scroll ─────────────────────────
+   One entrance per container. Content stays visible without JS. */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal][data-inview="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+}
+
+/* ───────────────────────── link underline ───────────────────────── */
+
+.link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 1px;
+  transition: color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--t-accent);
+  }
+}

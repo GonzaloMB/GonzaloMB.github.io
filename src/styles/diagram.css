@@ -1,0 +1,202 @@
+/* ── blueprint diagrams (src/lib/blueprint.ts) ── */
+
+.bp-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: calc(var(--w) * 1.12);
+  margin-inline: auto;
+  overflow: visible;
+  font-family: var(--font-mono-stack);
+}
+
+.bp-shape {
+  fill: var(--bp-diagram-bg, #06182f);
+  stroke: #cfe1fb;
+  stroke-width: 1;
+}
+
+.bp-shape--ext {
+  stroke: #8fb0d8;
+  stroke-dasharray: 4 3;
+}
+
+.bp-node--agent .bp-shape,
+.bp-node--model .bp-shape {
+  stroke: #7cc4ff;
+}
+
+.bp-detail {
+  fill: none;
+  stroke: #6f93c0;
+  stroke-width: 0.8;
+}
+
+.bp-detail--dash {
+  stroke-dasharray: 3 3;
+}
+
+.bp-glyph {
+  fill: none;
+  stroke: #9ec3ee;
+  stroke-width: 1;
+}
+
+.bp-glyph-fill {
+  fill: #6f93c0;
+}
+
+.bp-label {
+  fill: #eef5ff;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.bp-sub {
+  fill: #8fb0d8;
+  font-size: 10.5px;
+}
+
+/* On narrow screens the drawing keeps a legible size and the frame scrolls sideways instead. */
+@media (max-width: 720px) {
+  .bp-svg {
+    min-width: calc(var(--w) * 0.78);
+  }
+}
+
+.bp-tag {
+  fill: #7cc4ff;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+}
+
+.bp-ref {
+  fill: #58799f;
+  font-size: 8px;
+}
+
+.bp-edge {
+  fill: none;
+  stroke: #7cc4ff;
+  stroke-width: 1.1;
+}
+
+.bp-edge--dashed {
+  stroke-dasharray: 4 4;
+}
+
+.bp-flow {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-dasharray: 2 10;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.bp-arrow {
+  fill: #7cc4ff;
+}
+
+.bp-elabel text {
+  fill: #b6d2f3;
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+}
+
+.bp-elabel-bg {
+  fill: var(--bp-diagram-bg, #06182f);
+}
+
+.bp-group > rect:first-child {
+  fill: rgb(124 196 255 / 0.035);
+  stroke: #4f74a3;
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.bp-group-tab {
+  fill: var(--bp-diagram-bg, #06182f);
+}
+
+.bp-group-label {
+  fill: #7cc4ff;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.bp-rule {
+  stroke: #33557f;
+  stroke-width: 1;
+}
+
+.bp-zone {
+  fill: #58799f;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+/* Data flow on hover: dashes travel from source to target. */
+@media (hover: hover) and (pointer: fine) {
+  .bp-diagram:hover .bp-flow {
+    opacity: 0.85;
+    animation: bp-flow 900ms linear infinite;
+  }
+}
+
+@keyframes bp-flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+/* Drawn once when it scrolls into view: boxes first, then each line, then arrowheads and labels. */
+.js .bp-diagram[data-reveal] .bp-node,
+.js .bp-diagram[data-reveal] .bp-arrow,
+.js .bp-diagram[data-reveal] .bp-elabel,
+.js .bp-diagram[data-reveal] .bp-edge--dashed {
+  opacity: 0;
+}
+
+.js .bp-diagram[data-reveal] .bp-edge:not(.bp-edge--dashed) {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+}
+
+.js .bp-diagram[data-inview="true"] .bp-node,
+.js .bp-diagram[data-inview="true"] .bp-arrow,
+.js .bp-diagram[data-inview="true"] .bp-elabel,
+.js .bp-diagram[data-inview="true"] .bp-edge--dashed {
+  animation: bp-fade 320ms var(--ease-out) var(--d, 0ms) forwards;
+}
+
+.js .bp-diagram[data-inview="true"] .bp-edge:not(.bp-edge--dashed) {
+  animation: bp-draw 560ms var(--ease-in-out) var(--d, 0ms) forwards;
+}
+
+@keyframes bp-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bp-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .bp-diagram[data-reveal] .bp-node,
+  .js .bp-diagram[data-reveal] .bp-arrow,
+  .js .bp-diagram[data-reveal] .bp-elabel,
+  .js .bp-diagram[data-reveal] .bp-edge {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .bp-diagram:hover .bp-flow {
+    animation: none;
+    opacity: 0;
+  }
+}

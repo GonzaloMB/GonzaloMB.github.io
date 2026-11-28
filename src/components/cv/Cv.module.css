@@ -1,0 +1,457 @@
+/* The CV is a sheet of paper on a dark desk. On print, only the sheet remains. */
+
+.desk {
+  --ink: #15181b;
+  --muted: #5b636b;
+  --rule: #d5dadf;
+  --accent: #0b3d91;
+
+  min-height: 100dvh;
+  margin-top: calc(-1 * var(--header-h));
+  padding: calc(var(--header-h) + 32px) var(--gutter) 80px;
+  background: #121416;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 210mm;
+  margin: 0 auto 20px;
+  font-size: 12px;
+  color: #a7afb7;
+}
+
+.langs {
+  display: flex;
+  border: 1px solid #2c3034;
+}
+
+.lang {
+  padding: 6px 12px;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.lang + .lang {
+  border-left: 1px solid #2c3034;
+}
+
+.lang[aria-current="true"] {
+  color: #121416;
+  background: #e9ecef;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang:not([aria-current="true"]):hover {
+    color: #fff;
+  }
+  .print:hover {
+    background: #fff;
+  }
+}
+
+.printWrap {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+
+.print {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 14px;
+  background: #e9ecef;
+  color: #121416;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease;
+}
+
+.hint {
+  max-width: 44ch;
+  text-align: right;
+  font-size: 11px;
+  color: #747c84;
+}
+
+/* ── sheet ── */
+
+.sheet {
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin-inline: auto;
+  padding: 16mm 16mm 12mm;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-sans-stack);
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 40px 80px -40px rgb(0 0 0 / 0.9);
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet ::selection {
+  background: #cfe0ff;
+  color: var(--ink);
+}
+
+.sheet a {
+  color: inherit;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 24px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.name {
+  font-family: var(--font-mono-stack);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.nameKo {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.role {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.current {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.refs {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.refs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  break-inside: avoid;
+}
+
+.refs a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(0 0 0 / 0.25);
+  text-underline-offset: 2px;
+}
+
+.refs .muted {
+  flex-shrink: 0;
+  font-family: var(--font-mono-stack);
+  font-size: 10.5px;
+}
+
+.docBlock {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  align-self: start;
+  border: 1px solid var(--ink);
+  font-family: var(--font-mono-stack);
+}
+
+.docBlock div {
+  padding: 3px 8px 4px;
+}
+
+.docBlock div + div {
+  border-left: 1px solid var(--ink);
+}
+
+.docBlock dt {
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.docBlock dd {
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  font-family: var(--font-mono-stack);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.block {
+  display: grid;
+  grid-template-columns: 30mm minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.label {
+  font-family: var(--font-mono-stack);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+.summary {
+  text-wrap: pretty;
+}
+
+.roles {
+  display: grid;
+  gap: 12px;
+}
+
+.roleHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.roleTitle {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.at {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.dates {
+  flex-shrink: 0;
+  font-family: var(--font-mono-stack);
+  font-size: 10.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.projects {
+  display: grid;
+  gap: 3px;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #2a2f34;
+}
+
+.projects li {
+  position: relative;
+  padding-left: 12px;
+  break-inside: avoid;
+}
+
+.projects li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 5px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.projects strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.skills {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.skills div {
+  display: grid;
+  grid-template-columns: 26mm minmax(0, 1fr);
+  gap: 8px;
+}
+
+.skills dt {
+  font-weight: 600;
+}
+
+.certs {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.code {
+  display: inline-block;
+  min-width: 30mm;
+  font-family: var(--font-mono-stack);
+  font-size: 10.5px;
+  color: var(--accent);
+}
+
+.twoUp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.twoUp .block {
+  grid-template-columns: 30mm minmax(0, 1fr);
+}
+
+.twoUp .block + .block {
+  grid-template-columns: 22mm minmax(0, 1fr);
+  padding-left: 16px;
+}
+
+.simple {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.simple li {
+  display: grid;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 14px;
+  font-family: var(--font-mono-stack);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── small screens: the sheet becomes a normal page ── */
+
+@media (max-width: 760px) {
+  .desk {
+    padding-inline: 0;
+  }
+  .toolbar {
+    padding-inline: 16px;
+  }
+  .printWrap {
+    justify-items: start;
+  }
+  .hint {
+    text-align: left;
+  }
+  .sheet {
+    min-height: 0;
+    padding: 24px 16px;
+  }
+  .head {
+    grid-template-columns: 1fr;
+  }
+  .docBlock {
+    justify-self: start;
+  }
+  .block,
+  .twoUp .block,
+  .twoUp .block + .block {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-left: 0;
+  }
+  .twoUp {
+    grid-template-columns: 1fr;
+  }
+  .roleHead {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .skills div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* ── print: A4, ink only ── */
+
+@page {
+  size: A4;
+  margin: 12mm 13mm;
+}
+
+@media print {
+  :global(body) {
+    background: #fff !important;
+  }
+  .desk {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+  .toolbar {
+    display: none;
+  }
+  .sheet {
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 9.6pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .projects,
+  .skills,
+  .certs,
+  .refs,
+  .simple {
+    font-size: 9pt;
+  }
+  .roleItem {
+    break-inside: avoid-page;
+  }
+  .block {
+    break-inside: auto;
+  }
+  .label {
+    break-after: avoid;
+  }
+  .foot {
+    display: none;
+  }
+}

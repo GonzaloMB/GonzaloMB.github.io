@@ -1,5 +1,5 @@
 ---
-title: "👾 Hello, World! 👾"
+title: "Hello, World!"
 ---
 
 I've lost count of how many times I've written that. I'm **Gonzalo**, but friends call me **Gon**, and from this moment on we're friends, right? _Hehe._

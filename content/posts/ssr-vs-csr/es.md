@@ -7,8 +7,6 @@ summary: "Renderizado en cliente frente a renderizado en servidor en SvelteKit: 
 
 Al desarrollar aplicaciones web con SvelteKit, elegir la estrategia de renderizado adecuada es clave para el rendimiento y la experiencia de usuario. Los dos métodos principales son el **renderizado en cliente (CSR)** y el **renderizado en servidor (SSR)**. A continuación, un resumen de cada uno.
 
-![CSRVsSSR-bgnone](https://github.com/user-attachments/assets/915e606f-5e98-4c03-94e2-7824ddf640aa)
-
 ```blueprint title="Tiempo hasta el primer contenido"
 group 0,0 3x2 "CSR"
 group 0,2 3x2 "SSR"
@@ -39,7 +37,22 @@ edge s4 -> s5 "hydrate"
 **Definición:**
 CSR renderiza el contenido íntegramente en el navegador con JavaScript. El servidor envía un esqueleto HTML mínimo y el bundle de JavaScript se encarga de renderizar todo el contenido en el cliente.
 
-![CSR](https://github.com/user-attachments/assets/62bac8bd-acd9-4695-bdb8-eeea813ff731)
+```blueprint title="CSR · el navegador renderiza"
+group 0,1 3x1 "browser"
+node user 0,0 "user" "GET /page" actor
+node srv  1,0 "web server" "empty HTML shell" service
+node js   2,0 "JS bundle" "download" doc
+node run  2,1 "browser JS" "execute bundle" app
+node dom  1,1 "DOM" "rendered client side" app
+node ui   0,1 "page visible" "and interactive" doc
+node api  2,2 "API" "JSON data" service
+edge user -> srv
+edge srv -> js
+edge js -> run
+edge run <-> api "fetch"
+edge run -> dom "render"
+edge dom -> ui
+```
 
 **Ejemplo en SvelteKit:**
 
@@ -76,7 +89,22 @@ export const ssr = false; // Disables server-side rendering
 **Definición:**
 SSR genera el HTML en el servidor en cada petición. El HTML ya renderizado se envía al cliente, lo que acelera la carga inicial y permite proteger mejor los datos.
 
-![SSR](https://github.com/user-attachments/assets/3a6d492a-f9d6-4509-a7c5-e0e6b6a8aa6e)
+```blueprint title="SSR · el servidor envía el HTML terminado"
+group 1,0 2x2 "server"
+node user 0,0 "user" "GET /page" actor
+node srv  1,0 "SvelteKit" "route + hooks" service
+node load 2,0 "load()" "+page.server.js" service
+node ren  1,1 "render" "HTML on server" service
+node db   2,2 "database / API" "private data" db
+node page 0,1 "first paint" "full HTML" doc
+node hyd  0,2 "hydration" "JS takes over" app
+edge user -> srv
+edge srv -> load
+edge load <-> db
+edge load -> ren "data"
+edge ren -> page "HTML"
+edge page -> hyd
+```
 
 Ejemplo en SvelteKit:
 

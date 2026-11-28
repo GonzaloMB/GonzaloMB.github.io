@@ -7,8 +7,6 @@ summary: "SvelteKit의 클라이언트 사이드 렌더링과 서버 사이드 �
 
 SvelteKit으로 웹 애플리케이션을 개발할 때 적절한 렌더링 전략을 고르는 것은 성능과 사용자 경험에 매우 중요합니다. 대표적인 렌더링 방식은 **클라이언트 사이드 렌더링(CSR)**과 **서버 사이드 렌더링(SSR)** 두 가지입니다. 아래에서 각각을 정리합니다.
 
-![CSRVsSSR-bgnone](https://github.com/user-attachments/assets/915e606f-5e98-4c03-94e2-7824ddf640aa)
-
 ```blueprint title="첫 콘텐츠가 보이기까지"
 group 0,0 3x2 "CSR"
 group 0,2 3x2 "SSR"
@@ -39,7 +37,22 @@ edge s4 -> s5 "hydrate"
 **정의:**
 CSR은 JavaScript로 브라우저에서 콘텐츠 전체를 렌더링합니다. 서버는 최소한의 HTML 껍데기만 보내고, JavaScript 번들이 클라이언트에서 전체 콘텐츠를 렌더링합니다.
 
-![CSR](https://github.com/user-attachments/assets/62bac8bd-acd9-4695-bdb8-eeea813ff731)
+```blueprint title="CSR · 브라우저가 렌더링"
+group 0,1 3x1 "browser"
+node user 0,0 "user" "GET /page" actor
+node srv  1,0 "web server" "empty HTML shell" service
+node js   2,0 "JS bundle" "download" doc
+node run  2,1 "browser JS" "execute bundle" app
+node dom  1,1 "DOM" "rendered client side" app
+node ui   0,1 "page visible" "and interactive" doc
+node api  2,2 "API" "JSON data" service
+edge user -> srv
+edge srv -> js
+edge js -> run
+edge run <-> api "fetch"
+edge run -> dom "render"
+edge dom -> ui
+```
 
 **SvelteKit 예제:**
 
@@ -76,7 +89,22 @@ export const ssr = false; // Disables server-side rendering
 **정의:**
 SSR은 요청마다 서버에서 HTML을 생성합니다. 완전히 렌더링된 HTML이 클라이언트로 전달되므로 초기 로딩이 빠르고 데이터를 더 잘 보호할 수 있습니다.
 
-![SSR](https://github.com/user-attachments/assets/3a6d492a-f9d6-4509-a7c5-e0e6b6a8aa6e)
+```blueprint title="SSR · 서버가 완성된 HTML 전송"
+group 1,0 2x2 "server"
+node user 0,0 "user" "GET /page" actor
+node srv  1,0 "SvelteKit" "route + hooks" service
+node load 2,0 "load()" "+page.server.js" service
+node ren  1,1 "render" "HTML on server" service
+node db   2,2 "database / API" "private data" db
+node page 0,1 "first paint" "full HTML" doc
+node hyd  0,2 "hydration" "JS takes over" app
+edge user -> srv
+edge srv -> load
+edge load <-> db
+edge load -> ren "data"
+edge ren -> page "HTML"
+edge page -> hyd
+```
 
 SvelteKit 예제:
 

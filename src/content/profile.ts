@@ -43,31 +43,31 @@ export const intro: { kicker: L10n; body: L10n } = {
 /** CV profile. */
 export const summary: L10n = {
   en: "Cloud architect and full-stack engineer, building production systems since 2019. End-to-end ownership from architecture and cloud infrastructure to APIs and frontends, specialised in distributed microservices, event-driven design and AI platforms built on LLMs, agents and retrieval. Engineering manager who turns ambiguous requirements into systems that are secure, observable and simple to operate.",
-  es: "Arquitecto cloud e ingeniero full-stack, construyendo sistemas en producción desde 2019. De la arquitectura y la infraestructura cloud a las APIs y los frontends, especializado en microservicios distribuidos, diseño orientado a eventos y plataformas de IA basadas en LLM, agentes y recuperación de información. Engineering manager que convierte requisitos ambiguos en sistemas seguros, observables y fáciles de operar.",
+  es: "Arquitecto cloud e ingeniero full-stack, construyendo sistemas en producción desde 2019. De la arquitectura y la infraestructura cloud a las APIs y los frontends, especializado en microservicios distribuidos, diseño orientado a eventos y plataformas de IA con LLM, agentes y RAG. Engineering manager que convierte requisitos ambiguos en sistemas seguros, observables y fáciles de operar.",
   ko: "2019년부터 프로덕션 시스템을 만들어 온 클라우드 아키텍트이자 풀스택 엔지니어입니다. 아키텍처와 클라우드 인프라부터 API와 프론트엔드까지 책임지며, 분산 마이크로서비스, 이벤트 기반 설계, LLM·에이전트·검색 기반 AI 플랫폼을 전문으로 합니다. 모호한 요구사항을 안전하고 관측 가능하며 운영하기 쉬운 시스템으로 만드는 엔지니어링 매니저입니다.",
 };
 
 /** Lead lines for the CV, right under the profile. */
 export const highlights: L10n[] = [
   {
-    en: "Designs and builds the cloud and full-stack architecture of Samil PwC's GenAI products: XBRL AI, ResearchAgent, BRT and Tax Agent.",
-    es: "Diseña y construye la arquitectura cloud y full-stack de los productos GenAI de Samil PwC: XBRL AI, ResearchAgent, BRT y Tax Agent.",
-    ko: "삼일PwC 생성형 AI 제품(XBRL AI, ResearchAgent, BRT, Tax Agent)의 클라우드·풀스택 아키텍처를 설계하고 구축합니다.",
+    en: "Design and build the cloud and full-stack architecture of Samil PwC's generative-AI products: XBRL AI, Document Builder, Business Report Translation and Tax Agent.",
+    es: "Diseño y construyo la arquitectura cloud y full-stack de los productos de IA generativa de Samil PwC: XBRL AI, Document Builder, Business Report Translation y Tax Agent.",
+    ko: "삼일PwC 생성형 AI 제품(XBRL AI, Document Builder, Business Report Translation, Tax Agent)의 클라우드·풀스택 아키텍처 설계·구축.",
   },
   {
-    en: "Tax Agent: tax AI grounded in 400,000+ expert documents, sold as SaaS to hundreds of companies.",
-    es: "Tax Agent: IA fiscal sobre más de 400.000 documentos expertos, comercializada como SaaS a cientos de empresas.",
-    ko: "Tax Agent: 40만 건 이상의 전문 자료 기반 세무 AI, 수백 개 법인에 SaaS로 판매.",
+    en: "Built Tax Agent, a tax AI grounded in 400,000+ expert documents, now sold as SaaS to hundreds of companies.",
+    es: "Desarrollé Tax Agent, una IA fiscal basada en más de 400.000 documentos expertos que hoy se vende como SaaS a cientos de empresas.",
+    ko: "40만 건 이상의 전문 자료 기반 세무 AI Tax Agent 구축, 수백 개 법인에 SaaS로 판매 중.",
   },
   {
-    en: "BRT: the team's translation model ranked #1 in the WMT 2024 patent task; research presented at EMNLP 2024, Miami.",
-    es: "BRT: el modelo de traducción del equipo quedó #1 en la tarea de patentes de WMT 2024; investigación presentada en EMNLP 2024, Miami.",
-    ko: "BRT: 팀의 번역 모델이 WMT 2024 특허 부문 1위, 마이애미 EMNLP 2024에서 연구 발표.",
+    en: "Built Business Report Translation on the team's translation research: #1 in the WMT 2024 patent task, presented at EMNLP 2024 in Miami.",
+    es: "Desarrollé Business Report Translation sobre la investigación de traducción del equipo: #1 en la tarea de patentes de WMT 2024, presentada en EMNLP 2024 en Miami.",
+    ko: "팀의 번역 연구를 바탕으로 Business Report Translation 구축: WMT 2024 특허 부문 1위, 마이애미 EMNLP 2024 발표.",
   },
   {
-    en: "6+ years across Seoul and Madrid: cloud-native microservices, multi-agent systems, RAG, Kubernetes and SAP BTP.",
-    es: "Más de 6 años entre Seúl y Madrid: microservicios cloud-native, sistemas multiagente, RAG, Kubernetes y SAP BTP.",
-    ko: "서울과 마드리드에서 6년 이상: 클라우드 네이티브 마이크로서비스, 멀티 에이전트 시스템, RAG, Kubernetes, SAP BTP.",
+    en: "6+ years of international experience with teams and clients in South Korea, Spain, the United Kingdom, Mexico and the United States.",
+    es: "Más de 6 años de experiencia internacional con equipos y clientes de Corea del Sur, España, Reino Unido, México y Estados Unidos.",
+    ko: "한국, 스페인, 영국, 멕시코, 미국의 팀·고객과 함께한 6년 이상의 글로벌 경험.",
   },
 ];
 
@@ -102,17 +102,17 @@ export const experience: Role[] = [
       {
         name: "XBRL AI",
         text: {
-          en: "Review and automation platform for XBRL financial reporting. React/TypeScript frontend, FastAPI backend and Python agent services. AI pipelines compare DSD and XBRL documents, flag tagging inconsistencies, stream results in real time and update mappings automatically from prior reports, taxonomies and DART filings.",
-          es: "Plataforma de revisión y automatización XBRL para reportes financieros. Frontend React/TypeScript, backend FastAPI y servicios de agentes en Python. Pipelines con IA que comparan documentos DSD y XBRL, detectan inconsistencias de tagging, transmiten resultados en tiempo real y actualizan los mapeos automáticamente a partir de reportes previos, taxonomías y documentos de DART.",
-          ko: "재무 보고용 XBRL 검토·자동화 플랫폼. React/TypeScript 프론트엔드, FastAPI 백엔드, Python 에이전트 서비스. AI 파이프라인이 DSD와 XBRL 문서를 비교해 태깅 불일치를 찾아내고, 결과를 실시간으로 스트리밍하며, 이전 보고서·택소노미·DART 공시를 참고해 매핑을 자동으로 갱신합니다.",
+          en: "Design and build an XBRL financial-reporting review platform (React/TypeScript, FastAPI, Python agent services): AI pipelines compare DSD and XBRL filings, flag tagging inconsistencies, stream results in real time and update mappings from prior reports, taxonomies and DART.",
+          es: "Diseño y construyo una plataforma de revisión de reportes financieros XBRL (React/TypeScript, FastAPI, servicios de agentes en Python): pipelines con IA comparan DSD y XBRL, detectan inconsistencias de tagging, transmiten resultados en tiempo real y actualizan los mapeos a partir de reportes previos, taxonomías y DART.",
+          ko: "XBRL 재무 보고 검토 플랫폼 설계·구축(React/TypeScript, FastAPI, Python 에이전트 서비스): AI 파이프라인이 DSD와 XBRL을 비교해 태깅 불일치를 찾고, 결과를 실시간 스트리밍하며, 이전 보고서·택소노미·DART로 매핑 갱신.",
         },
       },
       {
-        name: "ResearchAgent",
+        name: "Document Builder",
         text: {
-          en: "AI research and deliverables platform. Breaks complex questions into multi-agent flows, researches the web and DART filings, drafts outlines and structured reports, and produces PPTX decks, DOCX documents and infographics. Microservice architecture: React/TypeScript frontend and FastAPI services for deep research, document processing and slide generation through a custom slide markup language.",
-          es: "Plataforma de investigación y generación de entregables con IA. Descompone consultas complejas en flujos multiagente, investiga en la web y en documentos de DART, genera outlines e informes estructurados y produce presentaciones PPTX, documentos DOCX e infografías. Arquitectura de microservicios: frontend React/TypeScript y servicios FastAPI para deep research, procesamiento documental y generación de slides con un lenguaje de marcado propio.",
-          ko: "AI 리서치·산출물 생성 플랫폼. 복잡한 질문을 멀티 에이전트 흐름으로 분해해 웹과 DART 공시를 조사하고, 아웃라인과 구조화된 보고서를 작성하며, PPTX 발표 자료·DOCX 문서·인포그래픽을 생성합니다. 마이크로서비스 아키텍처: React/TypeScript 프론트엔드와 딥 리서치, 문서 처리, 자체 슬라이드 마크업 언어 기반 슬라이드 생성을 담당하는 FastAPI 서비스.",
+          en: "Design and build an AI platform that runs multi-agent research over the web and DART filings and delivers reports, PPTX decks, DOCX documents and infographics: React/TypeScript frontend and FastAPI microservices, with slides generated from a custom markup language.",
+          es: "Diseño y construyo una plataforma de IA que investiga con flujos multiagente sobre la web y DART y entrega informes, presentaciones PPTX, documentos DOCX e infografías: frontend React/TypeScript y microservicios FastAPI, con slides generadas desde un lenguaje de marcado propio.",
+          ko: "웹·DART 대상 멀티 에이전트 리서치로 보고서, PPTX, DOCX, 인포그래픽을 만드는 AI 플랫폼 설계·구축: React/TypeScript 프론트엔드와 FastAPI 마이크로서비스, 자체 마크업 언어 기반 슬라이드 생성.",
         },
       },
     ],
@@ -130,43 +130,43 @@ export const experience: Role[] = [
     },
     projects: [
       {
-        name: "BRT · Business Report Translation",
+        name: "Business Report Translation",
         text: {
-          en: "LLM translation platform for business and financial reports. SvelteKit/TypeScript frontend, Python backend and Azure services, with expert-curated glossaries and a terminology-selection algorithm. The team's model ranked first in the WMT 2024 patent translation task, and we presented the research at EMNLP 2024 in Miami.",
-          es: "Plataforma de traducción con LLM para informes empresariales y financieros. Frontend SvelteKit/TypeScript, backend Python y servicios de Azure, con glosarios elaborados por expertos y un algoritmo de selección terminológica. El modelo del equipo quedó primero en la tarea de traducción de patentes de WMT 2024, y presentamos la investigación en EMNLP 2024 en Miami.",
-          ko: "비즈니스·재무 보고서를 위한 LLM 번역 플랫폼. SvelteKit/TypeScript 프론트엔드, Python 백엔드, Azure 서비스, 전문가가 구축한 용어집과 용어 선택 알고리즘. 팀의 모델이 WMT 2024 특허 번역 부문에서 1위를 차지했고, 마이애미 EMNLP 2024에서 연구를 발표했습니다.",
+          en: "Built an LLM translation platform for business and financial reports (SvelteKit/TypeScript, Python, Azure) with expert glossaries and terminology selection. The team's model ranked #1 in the WMT 2024 patent task; research presented at EMNLP 2024.",
+          es: "Desarrollé una plataforma de traducción con LLM para informes empresariales y financieros (SvelteKit/TypeScript, Python, Azure) con glosarios expertos y selección terminológica. El modelo del equipo quedó #1 en la tarea de patentes de WMT 2024; investigación presentada en EMNLP 2024.",
+          ko: "전문가 용어집과 용어 선택을 갖춘 비즈니스·재무 보고서 LLM 번역 플랫폼 구축(SvelteKit/TypeScript, Python, Azure). 팀 모델이 WMT 2024 특허 부문 1위, EMNLP 2024에서 연구 발표.",
         },
       },
       {
         name: "Tax Agent",
         text: {
-          en: "Tax-specialised AI agent that searches 400,000+ expert documents in real time and answers with the evidence behind it. Hybrid retrieval (search engine plus vector database) behind a Python API. Validated with millions of internal queries, then sold as SaaS to hundreds of companies.",
-          es: "Agente de IA especializado en fiscalidad que busca en tiempo real entre más de 400.000 documentos expertos y responde con la evidencia que lo respalda. Recuperación híbrida (motor de búsqueda y base de datos vectorial) tras una API en Python. Validado con millones de consultas internas y comercializado después como SaaS a cientos de empresas.",
-          ko: "40만 건 이상의 전문 자료를 실시간으로 검색해 근거와 함께 답하는 세무 특화 AI 에이전트. Python API 뒤의 하이브리드 검색(검색 엔진 + 벡터 DB). 사내에서 수백만 건의 사용으로 검증한 뒤 SaaS로 출시해 수백 개 법인이 유료로 사용 중입니다.",
+          en: "Built a tax AI agent that answers in real time from 400,000+ expert documents, with the evidence: hybrid retrieval (search engine and vector database) behind a Python API, validated on millions of internal queries and sold as SaaS to hundreds of companies.",
+          es: "Agente de IA fiscal que responde en tiempo real, con evidencias, sobre más de 400.000 documentos expertos: búsqueda híbrida (motor de búsqueda y base vectorial) tras una API en Python, validado con millones de consultas internas y vendido como SaaS a cientos de empresas.",
+          ko: "40만 건 이상의 전문 자료로 근거와 함께 실시간 답변하는 세무 AI 에이전트 구축: Python API 뒤의 하이브리드 검색(검색 엔진 + 벡터 DB), 사내 수백만 건 사용으로 검증 후 수백 개 법인에 SaaS로 판매.",
         },
       },
       {
         name: "Web AI 365",
         text: {
-          en: "Chat over Microsoft service documentation. Scrapers collect the full HTML, Python cleans it, and an LLM builds tree-structured metadata into a node database. A RAG algorithm walks the tree to find the most precise answer and links the original sources.",
-          es: "Chat sobre la documentación de servicios de Microsoft. Los scrapers extraen el HTML completo, Python lo limpia y un LLM genera metadatos en forma de árbol que forman una base de datos de nodos. Un algoritmo RAG recorre el árbol para dar la respuesta más precisa y enlaza las fuentes originales.",
-          ko: "Microsoft 서비스 문서 기반 채팅. 스크래퍼가 HTML 전체를 수집하고 Python으로 정제한 뒤, LLM이 트리 구조 메타데이터를 생성해 노드 데이터베이스를 구성합니다. RAG 알고리즘이 트리를 탐색해 가장 정확한 답을 찾고 원문 출처를 함께 제공합니다.",
+          en: "Built a chat over Microsoft service documentation: scraped pages become an LLM-generated tree of metadata nodes that a RAG traversal walks to the precise answer and its sources.",
+          es: "Desarrollé un chat sobre la documentación de servicios de Microsoft: las páginas extraídas se convierten en un árbol de nodos generado por LLM que un recorrido RAG baja hasta la respuesta precisa y sus fuentes.",
+          ko: "Microsoft 서비스 문서 기반 채팅 구축: 수집한 페이지를 LLM이 메타데이터 노드 트리로 만들고, RAG 탐색이 트리를 따라 정확한 답과 출처를 찾음.",
         },
       },
       {
         name: "Proposal · DeepResearch",
         text: {
-          en: "Microservice architecture over gRPC: Go services orchestrating DART search, Python processing and PDF/PPT generation for complex research queries.",
-          es: "Arquitectura de microservicios sobre gRPC: servicios en Go que orquestan la búsqueda en DART, el procesamiento en Python y la generación de PDF/PPT para consultas de investigación complejas.",
-          ko: "gRPC 기반 마이크로서비스 아키텍처: Go 서비스가 DART 검색, Python 처리, PDF/PPT 생성을 오케스트레이션하는 복합 리서치 질의 시스템.",
+          en: "Designed a gRPC microservice architecture in which Go services orchestrate DART search, Python processing and PDF/PPT generation for complex research queries.",
+          es: "Diseñé una arquitectura de microservicios sobre gRPC en la que servicios en Go orquestan la búsqueda en DART, el procesamiento en Python y la generación de PDF/PPT para consultas de investigación complejas.",
+          ko: "Go 서비스가 DART 검색, Python 처리, PDF/PPT 생성을 오케스트레이션하는 복합 리서치용 gRPC 마이크로서비스 아키텍처 설계.",
         },
       },
       {
         name: "Samsung Knowledge Chatbot",
         text: {
-          en: "Internal Q&A app over Samsung technical documentation. SvelteKit/TypeScript frontend, Python/FastAPI backend, RAG over a vector database with cited sources and structured outputs.",
-          es: "App interna de preguntas y respuestas sobre documentación técnica de Samsung. Frontend SvelteKit/TypeScript, backend Python/FastAPI, RAG sobre base de datos vectorial con fuentes citadas y salidas estructuradas.",
-          ko: "삼성 기술 문서 기반 사내 Q&A 앱. SvelteKit/TypeScript 프론트엔드, Python/FastAPI 백엔드, 출처 인용과 구조화된 출력을 제공하는 벡터 DB 기반 RAG.",
+          en: "Built an internal Q&A app over Samsung technical documentation (SvelteKit/TypeScript, Python/FastAPI): RAG over a vector database with cited sources and structured outputs.",
+          es: "Desarrollé una app interna de preguntas y respuestas sobre documentación técnica de Samsung (SvelteKit/TypeScript, Python/FastAPI): RAG sobre base vectorial con fuentes citadas y salidas estructuradas.",
+          ko: "삼성 기술 문서 기반 사내 Q&A 앱 구축(SvelteKit/TypeScript, Python/FastAPI): 출처 인용과 구조화된 출력을 갖춘 벡터 DB 기반 RAG.",
         },
       },
     ],
@@ -186,25 +186,25 @@ export const experience: Role[] = [
       {
         name: "Oil & Gas",
         text: {
-          en: "End-to-end CAP solution on SAP BTP: extended Fiori Elements and freestyle UI5, Node.js services, CDS models, HDI containers and HANA procedures, delivered through continuous cloud deployment.",
-          es: "Solución CAP de extremo a extremo en SAP BTP: Fiori Elements extendido y UI5 freestyle, servicios Node.js, modelos CDS, contenedores HDI y procedimientos HANA, entregada con despliegue continuo en la nube.",
-          ko: "SAP BTP 기반 엔드투엔드 CAP 솔루션: 확장 Fiori Elements와 프리스타일 UI5, Node.js 서비스, CDS 모델, HDI 컨테이너, HANA 프로시저, 클라우드 지속 배포.",
+          en: "Built a clean-core migration to SAP BTP: standard transactions stay on-premise, while custom Z developments were rebuilt on CAP (Node.js) and HANA scripts connected to it. Launchpad with XSUAA and per-app roles, customised Fiori Elements and freestyle UI5 apps and reports, HDI containers for local development, CI/CD with MTA.",
+          es: "Migración clean core a SAP BTP: las transacciones estándar siguen on-premise y los desarrollos Z pasan a CAP (Node.js) y scripts HANA conectados a él. Launchpad con XSUAA y roles por app, Fiori Elements personalizado, UI5 freestyle e informes, contenedores HDI para desarrollo local y CI/CD con MTA.",
+          ko: "SAP BTP 클린 코어 마이그레이션 구축: 표준 트랜잭션은 온프레미스에 두고, Z 커스텀 개발은 온프레미스와 연결된 CAP(Node.js)와 HANA 스크립트로 재구축. XSUAA·앱별 역할의 런치패드, 커스터마이징한 Fiori Elements·프리스타일 UI5 앱과 리포트, 로컬 개발용 HDI 컨테이너, MTA 기반 CI/CD.",
         },
       },
       {
         name: "HR · time reporting",
         text: {
-          en: "Time reporting on SAP BTP for a project-based workforce: SAPUI5 freestyle apps (entry, approvals, admin console) on CAP (Node.js) and HANA Cloud, with validation rules, reminders, task-inbox notifications, role-based access and CI/CD.",
-          es: "Registro de horas en SAP BTP para plantilla por proyectos: apps SAPUI5 freestyle (registro, aprobaciones, consola de administración) sobre CAP (Node.js) y HANA Cloud, con reglas de validación, recordatorios, notificaciones en bandeja de tareas, acceso por roles y CI/CD.",
-          ko: "프로젝트 기반 인력을 위한 SAP BTP 근무시간 보고 솔루션: CAP(Node.js)·HANA Cloud 위의 SAPUI5 프리스타일 앱(입력, 승인, 관리 콘솔). 검증 규칙, 미입력 알림, 작업함 알림, 역할 기반 접근, CI/CD.",
+          en: "Built time reporting on SAP BTP for a project-based workforce: SAPUI5 apps for entry, approvals and administration on CAP (Node.js) and HANA Cloud, with validation rules, reminders, notifications, role-based access and CI/CD.",
+          es: "Desarrollé el registro de horas en SAP BTP para una plantilla por proyectos: apps SAPUI5 de registro, aprobaciones y administración sobre CAP (Node.js) y HANA Cloud, con reglas de validación, recordatorios, notificaciones, acceso por roles y CI/CD.",
+          ko: "프로젝트 기반 인력을 위한 SAP BTP 근무시간 보고 구축: CAP(Node.js)·HANA Cloud 위의 입력·승인·관리 SAPUI5 앱, 검증 규칙, 알림, 역할 기반 접근, CI/CD.",
         },
       },
       {
         name: "Innovation · seasonal staffing",
         text: {
-          en: "Employment management for seasonal contracts. AppGyver frontend, CAP (Node.js) backend and SQL database, run with Agile and Jira.",
-          es: "Gestión de empleo para contratos de temporada. Frontend en AppGyver, backend CAP (Node.js) y base de datos SQL, con metodología Agile y Jira.",
-          ko: "계절 계약직 고용 관리 앱. AppGyver 프론트엔드, CAP(Node.js) 백엔드, SQL DB. Agile과 Jira로 진행.",
+          en: "Built an employment-management app for seasonal contracts with an AppGyver frontend, CAP (Node.js) backend and SQL database, delivered with Agile and Jira.",
+          es: "Desarrollé una app de gestión de empleo para contratos de temporada con frontend en AppGyver, backend CAP (Node.js) y base de datos SQL, con metodología Agile y Jira.",
+          ko: "AppGyver 프론트엔드, CAP(Node.js) 백엔드, SQL DB로 계절 계약직 고용 관리 앱 구축. Agile과 Jira로 진행.",
         },
       },
     ],
@@ -224,33 +224,33 @@ export const experience: Role[] = [
       {
         name: "Repsol RIGEL",
         text: {
-          en: "Maintenance tables with CDS and Fiori Elements extended with UI5, plus a UI5 tool for laboratory hours integrated with SAP CO.",
-          es: "Tablas de mantenimiento con CDS y Fiori Elements extendido con UI5, y una herramienta UI5 de registro de horas de laboratorio integrada con SAP CO.",
-          ko: "CDS와 UI5로 확장한 Fiori Elements 유지보수 테이블, SAP CO와 연동된 실험실 근무시간 입력 UI5 도구.",
+          en: "Built maintenance tables with CDS and Fiori Elements extended with UI5, and a UI5 tool for laboratory hours integrated with SAP CO.",
+          es: "Desarrollé tablas de mantenimiento con CDS y Fiori Elements extendido con UI5, y una herramienta UI5 de horas de laboratorio integrada con SAP CO.",
+          ko: "CDS와 UI5로 확장한 Fiori Elements 유지보수 테이블, SAP CO와 연동된 실험실 근무시간 UI5 도구 개발.",
         },
       },
       {
         name: "Repsol ADA",
         text: {
-          en: "Approval-flow management under regulation 060 with CDS, BOPF, Fiori Elements and SAPUI5.",
-          es: "Gestión de flujos de aprobación según la normativa 060 con CDS, BOPF, Fiori Elements y SAPUI5.",
-          ko: "규정 060에 따른 승인 흐름 관리. CDS, BOPF, Fiori Elements, SAPUI5.",
+          en: "Built approval-flow management under regulation 060 with CDS, BOPF, Fiori Elements and SAPUI5.",
+          es: "Desarrollé la gestión de flujos de aprobación según la normativa 060 con CDS, BOPF, Fiori Elements y SAPUI5.",
+          ko: "CDS, BOPF, Fiori Elements, SAPUI5로 규정 060 승인 흐름 관리 개발.",
         },
       },
       {
         name: "Naturgy",
         text: {
-          en: "SAP PPM migration to Fiori Elements, with UI5 extensions for file upload and validation.",
-          es: "Migración de SAP PPM a Fiori Elements, con extensiones UI5 para carga y validación de ficheros.",
-          ko: "SAP PPM을 Fiori Elements로 마이그레이션, 파일 업로드·검증용 UI5 확장.",
+          en: "Migrated SAP PPM to Fiori Elements, with UI5 extensions for file upload and validation.",
+          es: "Migré SAP PPM a Fiori Elements, con extensiones UI5 para carga y validación de ficheros.",
+          ko: "SAP PPM을 Fiori Elements로 마이그레이션하고 파일 업로드·검증용 UI5 확장 개발.",
         },
       },
       {
         name: "Heineken · Montesano",
         text: {
-          en: "SAP Basis: vendor-management evaluation and process documentation (Heineken Mexico), Solution Manager monitoring and EWA analysis (Heineken USA), and a technical audit (Montesano).",
-          es: "SAP Basis: evaluación de gestión de proveedores y documentación de procesos (Heineken México), monitorización con Solution Manager y análisis EWA (Heineken USA) y auditoría técnica (Montesano).",
-          ko: "SAP Basis: 공급업체 관리 평가와 프로세스 문서화(Heineken 멕시코), Solution Manager 모니터링과 EWA 분석(Heineken 미국), 기술 감사(Montesano).",
+          en: "Ran SAP Basis engagements: vendor-management evaluation and process documentation (Heineken Mexico), Solution Manager monitoring and EWA analysis (Heineken USA), and a technical audit (Montesano).",
+          es: "Proyectos de SAP Basis: evaluación de gestión de proveedores y documentación de procesos (Heineken México), monitorización con Solution Manager y análisis EWA (Heineken USA) y auditoría técnica (Montesano).",
+          ko: "SAP Basis 업무: 공급업체 관리 평가와 프로세스 문서화(Heineken 멕시코), Solution Manager 모니터링과 EWA 분석(Heineken 미국), 기술 감사(Montesano).",
         },
       },
     ],
@@ -303,8 +303,8 @@ edge agents -> tax
 edge agents -> dart`,
   },
   {
-    id: "researchagent",
-    name: "ResearchAgent",
+    id: "documentbuilder",
+    name: "Document Builder",
     org: "Samil PwC",
     year: "2026–",
     text: {
@@ -335,7 +335,7 @@ edge writer -> slides`,
   },
   {
     id: "brt",
-    name: "BRT · Business Report Translation",
+    name: "Business Report Translation",
     org: "Samil PwC",
     year: "2024–",
     badge: "WMT 2024 · #1 patent task",
@@ -393,83 +393,33 @@ edge vec -> llm "top-k"
 edge llm -> answer`,
   },
   {
-    id: "webai365",
-    name: "Web AI 365",
-    org: "Samil PwC",
-    year: "2024–25",
-    text: {
-      en: "Scraped Microsoft documentation turned into a tree of LLM-generated nodes that a RAG traversal walks to the exact answer and its source.",
-      es: "Documentación de Microsoft convertida en un árbol de nodos generados por LLM que un recorrido RAG atraviesa hasta la respuesta exacta y su fuente.",
-      ko: "수집한 Microsoft 문서를 LLM이 생성한 노드 트리로 바꾸고, RAG 탐색으로 정확한 답과 출처까지 찾아갑니다.",
-    },
-    stack: ["Python", "Scraping", "LLM", "Tree RAG"],
-    diagram: `
-node ms     0,0 "Microsoft docs" "service pages" ext
-node scrape 1,0 "scraper" "full HTML" service
-node clean  2,0 "HTML cleaner" "Python" service
-node user   0,1 "user" actor
-node tree   1,1 "node database" "doc tree" db
-node meta   2,1 "LLM" "tree metadata" model
-node chat   0,2 "chat UI" "answer + sources" app
-node rag    1,2 "tree traversal" "RAG" agent
-edge ms -> scrape
-edge scrape -> clean
-edge clean -> meta
-edge meta -> tree "nodes"
-edge tree -> rag
-edge rag <-> chat
-edge user <-> chat`,
-  },
-  {
-    id: "samsung",
-    name: "Samsung Knowledge Chatbot",
-    org: "Samil PwC",
-    year: "2024–25",
-    text: {
-      en: "Internal Q&A over technical documentation, with cited sources and structured outputs.",
-      es: "Preguntas y respuestas internas sobre documentación técnica, con fuentes citadas y salidas estructuradas.",
-      ko: "기술 문서 기반 사내 Q&A. 출처 인용과 구조화된 출력을 제공합니다.",
-    },
-    stack: ["SvelteKit", "FastAPI", "RAG", "Vector DB"],
-    diagram: `
-node user 0,0 "engineer" actor
-node ui   1,0 "SvelteKit · TS" "chat" app
-node api  2,0 "FastAPI" "Python" service
-node ans  0,1 "cited answer" "structured" doc
-node llm  1,1 "LLM" "structured output" model
-node vec  2,1 "vector DB" "embeddings" vector
-node docs 2,2 "technical docs" "ingestion" ext
-edge user -> ui
-edge ui <-> api
-edge api -> vec "retrieve"
-edge api -> llm
-edge docs -> vec
-edge llm -> ans`,
-  },
-  {
     id: "oilgas",
-    name: "Oil & Gas on BTP",
+    name: "Oil & Gas · Clean Core on BTP",
     org: "Deloitte",
     year: "2022–24",
     text: {
-      en: "CAP application on SAP BTP with extended Fiori Elements, HANA procedures and continuous deployment.",
-      es: "Aplicación CAP en SAP BTP con Fiori Elements extendido, procedimientos HANA y despliegue continuo.",
-      ko: "확장 Fiori Elements, HANA 프로시저, 지속 배포를 갖춘 SAP BTP 기반 CAP 애플리케이션.",
+      en: "Clean-core migration to SAP BTP: standard transactions stay on-premise, custom Z developments rebuilt on CAP and HANA Cloud, behind a launchpad with per-app roles.",
+      es: "Migración clean core a SAP BTP: las transacciones estándar se quedan on-premise y los desarrollos Z se reconstruyen en CAP y HANA Cloud, tras un launchpad con roles por aplicación.",
+      ko: "SAP BTP 클린 코어 마이그레이션: 표준 트랜잭션은 온프레미스에 두고, Z 커스텀 개발은 CAP와 HANA Cloud로 재구축해 앱별 역할을 갖춘 런치패드로 제공.",
     },
-    stack: ["CAP", "CDS", "UI5", "HANA", "CI/CD"],
+    stack: ["CAP", "HANA Cloud", "XSUAA", "Fiori Elements", "UI5", "MTA"],
     diagram: `
 group 1,0 2x3 "SAP BTP"
-node user 0,0 "business users" actor
-node fe   1,0 "Fiori Elements" "+ freestyle UI5" app
-node cicd 0,1 "CI/CD" "cloud deploy" ext
-node cap  1,1 "CAP · Node.js" "CDS services" service
-node hdi  1,2 "HANA Cloud" "HDI container" db
-node proc 2,2 "procedures" "SQLScript" service
-edge user -> fe
-edge fe <-> cap "OData v4"
+node user  0,0 "business users" actor
+node lp    1,0 "Fiori launchpad" "Elements + UI5 apps" app
+node xsuaa 2,0 "XSUAA" "roles per app" service
+node cicd  0,1 "CI/CD" "MTA build" ext
+node cap   1,1 "CAP · Node.js" "Z logic, clean core" service
+node hana  2,1 "HANA Cloud" "HDI · SQLScript" db
+node onp   0,2 "SAP on-premise" "standard transactions" ext
+node rep   2,2 "reports" "analytical apps" app
+edge user -> lp
+edge lp -> xsuaa "login"
+edge lp <-> cap "OData v4"
 edge cicd --> cap "deploy"
-edge cap <-> hdi
-edge hdi <-> proc`,
+edge cap <-> hana
+edge hana -> rep
+edge cap <-> onp "Cloud Connector" v`,
   },
   {
     id: "timesheets",
@@ -541,17 +491,6 @@ export const repos: Repo[] = [
     },
   },
   {
-    name: "Documentacion_Fiori_ES",
-    url: "https://github.com/GonzaloMB/Documentacion_Fiori_ES",
-    stars: 4,
-    lang: "docs",
-    text: {
-      en: "UI5 and Fiori documentation, in Spanish.",
-      es: "Documentación de UI5 y Fiori en español.",
-      ko: "스페인어 UI5·Fiori 문서 모음.",
-    },
-  },
-  {
     name: "smartchart_pdf_print_ui5",
     url: "https://github.com/GonzaloMB/smartchart_pdf_print_ui5",
     stars: 3,
@@ -571,6 +510,17 @@ export const repos: Repo[] = [
       en: "Run several Claude Code accounts as one session.",
       es: "Usa varias cuentas de Claude Code como una sola sesión.",
       ko: "여러 Claude Code 계정을 하나의 세션처럼 사용.",
+    },
+  },
+  {
+    name: "gonnawork",
+    url: "https://github.com/GonzaloMB/gonnawork",
+    stars: 3,
+    lang: "macOS",
+    text: {
+      en: "My macOS setup: Ghostty, zsh and nvim in one command.",
+      es: "Mi entorno macOS: Ghostty, zsh y nvim en un comando.",
+      ko: "Ghostty, zsh, nvim macOS 환경을 명령어 하나로 설치.",
     },
   },
 ];
@@ -717,9 +667,9 @@ export const press: PressItem[] = [
       ko: "Efficient Terminology Integration for LLM-based Translation in Specialized Domains",
     },
     note: {
-      en: "Team research behind BRT, presented at EMNLP 2024 in Miami.",
-      es: "Investigación del equipo detrás de BRT, presentada en EMNLP 2024 en Miami.",
-      ko: "BRT의 기반이 된 팀 연구, 마이애미 EMNLP 2024에서 발표.",
+      en: "Team research behind Business Report Translation, presented at EMNLP 2024 in Miami.",
+      es: "Investigación del equipo detrás de Business Report Translation, presentada en EMNLP 2024 en Miami.",
+      ko: "Business Report Translation의 기반이 된 팀 연구, 마이애미 EMNLP 2024에서 발표.",
     },
     date: "2024-10-21",
     url: "https://arxiv.org/abs/2410.15690",

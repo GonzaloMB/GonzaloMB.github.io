@@ -85,10 +85,10 @@ const es: Dictionary = {
   systems: {
     intro: "Arquitecturas que he diseñado y construido, SAP y no SAP, dibujadas como esquemas. El trabajo con clientes va resumido, no revelado.",
     stack: "stack",
-    oss: "código abierto",
-    ossIntro: "Repositorios públicos, sobre todo ejemplos de SAP CAP, UI5 y Fiori.",
   },
   stack: {
+    oss: "código abierto",
+    ossIntro: "Repositorios públicos: ejemplos de SAP CAP, UI5 y Fiori, y las herramientas con las que trabajo cada día.",
     certifications: "certificaciones",
     education: "formación",
     languages: "idiomas",
@@ -108,7 +108,6 @@ const es: Dictionary = {
     copied: "copiado",
   },
   footer: {
-    built: "Hecho con Next.js · desplegado en GitHub Pages",
     top: "volver arriba",
   },
   blog: {
@@ -155,7 +154,7 @@ const es: Dictionary = {
     print: "Imprimir / guardar como PDF",
     hint: "En el diálogo de impresión elige «Guardar como PDF». A4, márgenes por defecto.",
     profile: "perfil",
-    highlights: "logros",
+    highlights: "logros clave",
     press: "prensa y publicaciones",
     writing: "artículos seleccionados",
     allPosts: "todas las notas de ingeniería",

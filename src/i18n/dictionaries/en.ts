@@ -83,10 +83,10 @@ const en = {
   systems: {
     intro: "Architectures I have designed and built, SAP and non-SAP, drawn as schematics. Client work is summarised, not disclosed.",
     stack: "stack",
-    oss: "open source",
-    ossIntro: "Public repositories, mostly SAP CAP, UI5 and Fiori examples.",
   },
   stack: {
+    oss: "open source",
+    ossIntro: "Public repositories: SAP CAP, UI5 and Fiori examples, plus the tools I work with every day.",
     certifications: "certifications",
     education: "education",
     languages: "languages",
@@ -106,7 +106,6 @@ const en = {
     copied: "copied",
   },
   footer: {
-    built: "Built with Next.js · deployed on GitHub Pages",
     top: "back to top",
   },
   blog: {
@@ -153,7 +152,7 @@ const en = {
     print: "Print / save as PDF",
     hint: "In the print dialog choose “Save as PDF”. A4, margins: default.",
     profile: "profile",
-    highlights: "highlights",
+    highlights: "key achievements",
     press: "press & publications",
     writing: "selected writing",
     allPosts: "all engineering notes",
@@ -163,7 +162,7 @@ const en = {
     education: "education",
     certifications: "certifications",
     languages: "languages",
-    present: "present",
+    present: "Present",
     sheet: "sheet",
   },
   notFound: {

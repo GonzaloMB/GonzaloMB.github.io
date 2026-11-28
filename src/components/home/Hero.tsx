@@ -203,6 +203,9 @@ export function Hero({ lang, name, role, email, coordinates, revision, hero, ter
         <motion.div className={styles.bannerWrap} style={reduce ? undefined : { y: bannerY, opacity: bannerOpacity }}>
           <h1 className={styles.title}>
             <span className="sr-only">{name}</span>
+            <span className={styles.surname} aria-hidden>
+              meana balseiro
+            </span>
             <pre className={styles.banner} aria-hidden>
               {RUNS.map((r, i) => (
                 <span key={i} className={r.solid ? styles.solid : styles.shade}>
@@ -210,15 +213,12 @@ export function Hero({ lang, name, role, email, coordinates, revision, hero, ter
                 </span>
               ))}
             </pre>
-            <span className={styles.surname} aria-hidden>
-              meana balseiro
-            </span>
           </h1>
           <p className={styles.roleLine}>
+            {role}
             <span className={styles.roleMark} aria-hidden>
               ▍
             </span>
-            {role}
           </p>
         </motion.div>
 

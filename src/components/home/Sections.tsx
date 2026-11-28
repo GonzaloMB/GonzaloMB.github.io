@@ -126,34 +126,34 @@ export function Systems({ lang, dict }: Base) {
           </li>
         ))}
       </ul>
-
-      <div className={styles.oss}>
-        <h3 className={styles.subhead}>
-          <span className={styles.dollar}>~/</span>
-          {dict.systems.oss}
-        </h3>
-        <p className={styles.ossIntro}>{dict.systems.ossIntro}</p>
-        <ul role="list" className={styles.repos}>
-          {repos.map((r) => (
-            <li key={r.name}>
-              <a href={r.url} target="_blank" rel="noreferrer" className={styles.repo}>
-                <span className={styles.repoName}>{r.name}</span>
-                <span className={styles.repoText}>{pick(r.text, lang)}</span>
-                <span className={`${styles.repoMeta} tabular`}>
-                  {r.lang} · ★ {r.stars}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   );
 }
 
 export function Stack({ lang, dict }: Base) {
   return (
-    <div className={styles.stackGrid} data-reveal>
+    <div className={styles.stackSheet} data-reveal>
+      <div>
+        <h3 className={styles.subhead}>
+          <span className={styles.dollar}>~/</span>
+          {dict.stack.oss}
+        </h3>
+        <p className={styles.ossIntro}>{dict.stack.ossIntro}</p>
+        <ul role="list" className={styles.repos}>
+          {repos.map((r) => (
+            <li key={r.name}>
+              <a href={r.url} target="_blank" rel="noreferrer" className={styles.repo}>
+                <span className={styles.repoName}>{r.name}</span>
+                <span className={`${styles.repoMeta} tabular`}>
+                  {r.lang} · ★ {r.stars}
+                </span>
+                <span className={styles.repoText}>{pick(r.text, lang)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <div className={styles.tree}>
         <p className={styles.treeRoot}>~/stack</p>
         <ul role="list">
@@ -162,65 +162,67 @@ export function Stack({ lang, dict }: Base) {
               <span className={styles.branchGlyph} aria-hidden>
                 {i === skills.length - 1 ? "└──" : "├──"}
               </span>
-              <span className={styles.branchDir}>{pick(g.label, lang).toLowerCase()}/</span>
-              <span className={styles.branchItems}>{g.items.join(" · ")}</span>
+              <span className={styles.branchDir}>{g.group}/</span>
+              <ul role="list" className={styles.branchItems} aria-label={pick(g.label, lang)}>
+                {g.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className={styles.side}>
+      <div>
+        <h3 className={styles.subhead}>
+          <span className={styles.dollar}>~/</span>
+          {dict.stack.certifications}
+        </h3>
+        <ul role="list" className={styles.certs}>
+          {certifications.map((c) => (
+            <li key={c.code}>
+              <a href={c.url} target="_blank" rel="noreferrer" className={styles.cert}>
+                <span className={styles.certCode}>{c.code}</span>
+                <span className={styles.certName}>{c.name}</span>
+                <span className={styles.arrow} aria-hidden>
+                  ↗
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={styles.sideRow}>
         <div>
           <h3 className={styles.subhead}>
             <span className={styles.dollar}>~/</span>
-            {dict.stack.certifications}
+            {dict.stack.education}
           </h3>
-          <ul role="list" className={styles.certs}>
-            {certifications.map((c) => (
-              <li key={c.code}>
-                <a href={c.url} target="_blank" rel="noreferrer" className={styles.cert}>
-                  <span className={styles.certCode}>{c.code}</span>
-                  <span className={styles.certName}>{c.name}</span>
-                  <span className={styles.arrow} aria-hidden>
-                    ↗
-                  </span>
-                </a>
+          <ul role="list" className={styles.plain}>
+            {education.map((e) => (
+              <li key={e.years}>
+                <span className={styles.plainMain}>{pick(e.title, lang)}</span>
+                <span className={`${styles.plainSub} tabular`}>
+                  {pick(e.school, lang)} · {e.years}
+                </span>
               </li>
             ))}
           </ul>
         </div>
-
-        <div className={styles.sideRow}>
-          <div>
-            <h3 className={styles.subhead}>
-              <span className={styles.dollar}>~/</span>
-              {dict.stack.education}
-            </h3>
-            <ul role="list" className={styles.plain}>
-              {education.map((e) => (
-                <li key={e.years}>
-                  <span className={styles.plainMain}>{pick(e.title, lang)}</span>
-                  <span className={`${styles.plainSub} tabular`}>
-                    {pick(e.school, lang)} · {e.years}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className={styles.subhead}>
-              <span className={styles.dollar}>~/</span>
-              {dict.stack.languages}
-            </h3>
-            <ul role="list" className={styles.plain}>
-              {spokenLanguages.map((l) => (
-                <li key={l.name.en}>
-                  <span className={styles.plainMain}>{pick(l.name, lang)}</span>
-                  <span className={styles.plainSub}>{pick(l.level, lang)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div>
+          <h3 className={styles.subhead}>
+            <span className={styles.dollar}>~/</span>
+            {dict.stack.languages}
+          </h3>
+          <ul role="list" className={styles.plain}>
+            {spokenLanguages.map((l) => (
+              <li key={l.name.en}>
+                <span className={styles.plainMain}>{pick(l.name, lang)}</span>
+                <span className={styles.plainSub}>{pick(l.level, lang)}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
@@ -288,7 +290,6 @@ export function Footer({ dict, revision }: Base & { revision: string }) {
     <footer className={styles.footer}>
       <div className={`container ${styles.footerInner}`}>
         <span>© {revision.slice(0, 4)} Gonzalo Meana Balseiro</span>
-        <span className={styles.footerMid}>{dict.footer.built}</span>
         <a href="#main" className="link">
           {dict.footer.top} ↑
         </a>

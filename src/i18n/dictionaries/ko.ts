@@ -85,10 +85,10 @@ const ko: Dictionary = {
   systems: {
     intro: "제가 설계하고 구축한 SAP·비SAP 아키텍처를 도식으로 그렸습니다. 고객 프로젝트는 요약만 하고 세부 내용은 공개하지 않습니다.",
     stack: "스택",
-    oss: "오픈 소스",
-    ossIntro: "공개 저장소. 주로 SAP CAP, UI5, Fiori 예제입니다.",
   },
   stack: {
+    oss: "오픈 소스",
+    ossIntro: "공개 저장소: SAP CAP·UI5·Fiori 예제와 매일 쓰는 도구들.",
     certifications: "자격증",
     education: "학력",
     languages: "언어",
@@ -108,7 +108,6 @@ const ko: Dictionary = {
     copied: "복사됨",
   },
   footer: {
-    built: "Next.js로 제작 · GitHub Pages에 배포",
     top: "맨 위로",
   },
   blog: {

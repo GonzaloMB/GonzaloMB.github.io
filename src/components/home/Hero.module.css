@@ -62,7 +62,9 @@
 
 /* ── banner ── */
 
+/* Shrinks to the banner, so the surname can sit flush with its right edge. */
 .title {
+  width: fit-content;
   font-weight: 400;
 }
 
@@ -86,17 +88,18 @@
 
 .surname {
   display: block;
-  margin-top: 14px;
+  margin-bottom: 6px;
+  /* letter-spacing trails the last letter too; pull it back so the R lines up with the banner */
+  margin-right: -0.55em;
+  text-align: right;
   font-size: clamp(11px, 1.3vw, 14px);
   letter-spacing: 0.55em;
   text-transform: uppercase;
   color: var(--t-dim);
 }
 
+/* Plain inline text, so the cursor trails the last word even when the role wraps. */
 .roleLine {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin-top: 22px;
   font-size: clamp(15px, 1.9vw, 22px);
   font-weight: 500;
@@ -105,6 +108,7 @@
 }
 
 .roleMark {
+  margin-left: 0.2em;
   color: var(--t-accent);
   animation: blink 1.1s steps(1, end) infinite;
 }
@@ -430,6 +434,7 @@
     visibility: hidden;
   }
   .surname {
+    margin-right: -0.4em;
     letter-spacing: 0.4em;
   }
 }

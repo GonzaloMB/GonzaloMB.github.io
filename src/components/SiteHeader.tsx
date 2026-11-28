@@ -10,6 +10,27 @@ import styles from "./SiteHeader.module.css";
 
 type Props = { lang: Locale; nav: Dictionary["nav"] };
 
+const ANCHOR_KEY = "gmb:lang-anchor";
+
+/** Bottom edge of the sticky header: content above it is hidden, so that is the reading line. */
+const readingLine = () => document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+
+type Anchor = { id?: string; ratio: number };
+
+/**
+ * Where the reader is, in terms both languages share: the home section under the reading line and how far
+ * into it (as a fraction, since translations differ in length), or else how far down the page.
+ */
+function readingAnchor(): Anchor {
+  const line = readingLine();
+  for (const el of [...document.querySelectorAll<HTMLElement>("main section[id]")].reverse()) {
+    const top = el.getBoundingClientRect().top;
+    if (top <= line) return { id: el.id, ratio: (line - top) / el.offsetHeight };
+  }
+  const room = document.documentElement.scrollHeight - window.innerHeight;
+  return { ratio: room > 0 ? window.scrollY / room : 0 };
+}
+
 export function SiteHeader({ lang, nav }: Props) {
   const pathname = usePathname() ?? `/${lang}/`;
   const rest = stripLocale(pathname);
@@ -23,6 +44,31 @@ export function SiteHeader({ lang, nav }: Props) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // After a language switch, land on the same section in the other language instead of jumping to the top.
+  useEffect(() => {
+    let saved: Anchor | null = null;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(ANCHOR_KEY) ?? "null");
+      sessionStorage.removeItem(ANCHOR_KEY);
+    } catch {
+      return;
+    }
+    if (!saved) return;
+    const el = saved.id ? document.getElementById(saved.id) : null;
+    const top = el
+      ? el.getBoundingClientRect().top + window.scrollY - readingLine() + saved.ratio * el.offsetHeight
+      : saved.ratio * (document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo({ top, behavior: "instant" });
+  }, [lang]);
+
+  const rememberPlace = () => {
+    try {
+      sessionStorage.setItem(ANCHOR_KEY, JSON.stringify(readingAnchor()));
+    } catch {
+      // storage blocked: the switch still works, it just starts at the top
+    }
+  };
 
   const items = [
     { href: localePath(lang, "/#experience"), label: nav.work, key: "work", active: false, hideSm: true },
@@ -70,6 +116,8 @@ export function SiteHeader({ lang, nav }: Props) {
             <Link
               key={l}
               href={localePath(l, rest)}
+              scroll={false}
+              onClick={rememberPlace}
               hrefLang={l}
               lang={l}
               className={styles.lang}

@@ -112,7 +112,7 @@
 
 .head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px 24px;
   padding-bottom: 14px;
   border-bottom: 1.5px solid var(--ink);
@@ -170,34 +170,6 @@
   flex-shrink: 0;
   font-family: var(--font-mono-stack);
   font-size: 10.5px;
-}
-
-.docBlock {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  align-self: start;
-  border: 1px solid var(--ink);
-  font-family: var(--font-mono-stack);
-}
-
-.docBlock div {
-  padding: 3px 8px 4px;
-}
-
-.docBlock div + div {
-  border-left: 1px solid var(--ink);
-}
-
-.docBlock dt {
-  font-size: 7.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.docBlock dd {
-  font-size: 10.5px;
-  font-variant-numeric: tabular-nums;
 }
 
 .contact {
@@ -364,7 +336,7 @@
 
 /* ── small screens: the sheet becomes a normal page ── */
 
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
   .desk {
     padding-inline: 0;
   }
@@ -383,9 +355,6 @@
   }
   .head {
     grid-template-columns: 1fr;
-  }
-  .docBlock {
-    justify-self: start;
   }
   .block,
   .twoUp .block,
@@ -432,6 +401,7 @@
     padding: 0;
     box-shadow: none;
     font-size: 9.6pt;
+    line-height: 1.42;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -442,10 +412,15 @@
   .simple {
     font-size: 9pt;
   }
-  .roleItem {
-    break-inside: avoid-page;
+  /* a role may span pages, but never splits a bullet or leaves its heading behind */
+  .roleHead {
+    break-after: avoid;
+  }
+  .projects li {
+    break-inside: avoid;
   }
   .block {
+    padding-block: 10px;
     break-inside: auto;
   }
   .label {

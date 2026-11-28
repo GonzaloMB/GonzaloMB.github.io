@@ -16,7 +16,7 @@ import {
   spokenLanguages,
   summary,
 } from "@/content/profile";
-import { formatDate, formatMonth, isLocale, localeLabels, locales, pick } from "@/i18n/config";
+import { formatDate, isLocale, localeLabels, locales, pick } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getAllPosts } from "@/lib/posts";
 import { SITE_URL, alternates, localePath } from "@/lib/site";
@@ -35,13 +35,16 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
-const REVISION = new Date().toISOString().slice(0, 7).replace("-", ".");
-
 export default async function CvPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
   const t = dict.cv;
+  // "Jan 2026" / "ene 2026" / "2026년 1월": what recruiters and ATS parsers expect
+  const month = (ym: string | null) =>
+    ym
+      ? new Intl.DateTimeFormat(lang, { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${ym}-01`))
+      : t.present;
   const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   const posts = getAllPosts(lang);
   const selected = CV_POSTS.map((slug) => posts.find((p) => p.slug === slug)).filter((p) => p !== undefined);
@@ -81,20 +84,6 @@ export default async function CvPage({ params }: { params: Promise<{ lang: strin
             <p className={styles.role}>{pick(person.role, lang)}</p>
             <p className={styles.current}>{t.current}</p>
           </div>
-          <dl className={styles.docBlock}>
-            <div>
-              <dt>doc</dt>
-              <dd>CV-GMB</dd>
-            </div>
-            <div>
-              <dt>rev</dt>
-              <dd>{REVISION}</dd>
-            </div>
-            <div>
-              <dt>lang</dt>
-              <dd>{localeLabels[lang].short}</dd>
-            </div>
-          </dl>
           <ul role="list" className={styles.contact}>
             <li>{pick(person.location, lang)}</li>
             <li>
@@ -136,7 +125,7 @@ export default async function CvPage({ params }: { params: Promise<{ lang: strin
                     {pick(r.title, lang)} <span className={styles.at}>—</span> {r.company}, {pick(r.city, lang)}
                   </h3>
                   <span className={styles.dates}>
-                    {formatMonth(r.start, "")} – {formatMonth(r.end, t.present)}
+                    {month(r.start)} – {month(r.end)}
                   </span>
                 </div>
                 <ul role="list" className={styles.projects}>
@@ -161,42 +150,6 @@ export default async function CvPage({ params }: { params: Promise<{ lang: strin
               </div>
             ))}
           </dl>
-        </section>
-
-        <section className={styles.block}>
-          <h2 className={styles.label}>{t.press}</h2>
-          <ul role="list" className={styles.refs}>
-            {press.map((p) => {
-              const link = pressLink(p, lang);
-              return (
-                <li key={p.url}>
-                  <a href={link.url}>{pick(p.title, lang)}</a>
-                  <span className={styles.muted}>
-                    {p.outlet} · {formatDate(p.date, lang, "short")}
-                    {link.lang && link.lang !== lang && ` · ${dict.press.sourceIn[link.lang]}`}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section className={styles.block}>
-          <h2 className={styles.label}>{t.writing}</h2>
-          <ul role="list" className={styles.refs}>
-            {selected.map((p) => (
-              <li key={p.slug}>
-                <a href={`${SITE_URL}${localePath(lang, `/blog/${p.slug}/`)}`}>{p.title}</a>
-                <span className={styles.muted}>
-                  {p.number} · {formatDate(p.date, lang, "short")}
-                </span>
-              </li>
-            ))}
-            <li>
-              <a href={blogUrl}>{strip(blogUrl)}</a>
-              <span className={styles.muted}>{t.allPosts}</span>
-            </li>
-          </ul>
         </section>
 
         <section className={styles.block}>
@@ -238,6 +191,42 @@ export default async function CvPage({ params }: { params: Promise<{ lang: strin
             </ul>
           </section>
         </div>
+
+        <section className={styles.block}>
+          <h2 className={styles.label}>{t.press}</h2>
+          <ul role="list" className={styles.refs}>
+            {press.map((p) => {
+              const link = pressLink(p, lang);
+              return (
+                <li key={p.url}>
+                  <a href={link.url}>{pick(p.title, lang)}</a>
+                  <span className={styles.muted}>
+                    {p.outlet} · {formatDate(p.date, lang, "short")}
+                    {link.lang && link.lang !== lang && ` · ${dict.press.sourceIn[link.lang]}`}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className={styles.block}>
+          <h2 className={styles.label}>{t.writing}</h2>
+          <ul role="list" className={styles.refs}>
+            {selected.map((p) => (
+              <li key={p.slug}>
+                <a href={`${SITE_URL}${localePath(lang, `/blog/${p.slug}/`)}`}>{p.title}</a>
+                <span className={styles.muted}>
+                  {p.number} · {formatDate(p.date, lang, "short")}
+                </span>
+              </li>
+            ))}
+            <li>
+              <a href={blogUrl}>{strip(blogUrl)}</a>
+              <span className={styles.muted}>{t.allPosts}</span>
+            </li>
+          </ul>
+        </section>
 
         <footer className={styles.foot} aria-hidden>
           <span>{person.name}</span>

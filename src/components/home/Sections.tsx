@@ -10,6 +10,7 @@ import {
   press,
   pressLink,
   repos,
+  sideProjects,
   skills,
   spokenLanguages,
   systems,
@@ -20,6 +21,7 @@ import { localePath } from "@/lib/site";
 import { CopyButton } from "../CopyButton";
 import { AsciiTorus } from "../motion/AsciiTorus";
 import styles from "./Home.module.css";
+import { SideList, type SideItem } from "./SideList";
 
 type Base = { lang: Locale; dict: Dictionary };
 
@@ -130,30 +132,49 @@ export function Systems({ lang, dict }: Base) {
   );
 }
 
+export function SideProjects({ lang, dict }: Base) {
+  const t = dict.side;
+  const items: SideItem[] = [
+    ...sideProjects.map(
+      (p): SideItem => ({
+        id: p.name,
+        name: p.name,
+        tag: p.live ? "live" : "oss",
+        meta: pick(p.tagline, lang),
+        kind: pick(p.kind, lang),
+        text: pick(p.text, lang),
+        stack: p.stack.join(" · "),
+        figure: p.figure,
+        links: [
+          { href: p.url, label: p.live ? t.visit : t.repo, external: true },
+          { href: localePath(lang, `/blog/${p.post}/`), label: t.writeUp },
+        ],
+      }),
+    ),
+    ...repos.map(
+      (r): SideItem => ({
+        id: r.name,
+        name: r.name,
+        tag: "sap",
+        meta: `★ ${r.stars}`,
+        kind: `${t.oss} · ${r.lang} · ★ ${r.stars}`,
+        text: pick(r.text, lang),
+        figure: r.figure,
+        links: [{ href: r.url, label: t.repo, external: true }],
+      }),
+    ),
+  ];
+  return (
+    <div data-reveal>
+      <p className={styles.intro}>{t.intro}</p>
+      <SideList items={items} figureLabel={t.figure} />
+    </div>
+  );
+}
+
 export function Stack({ lang, dict }: Base) {
   return (
     <div className={styles.stackSheet} data-reveal>
-      <div>
-        <h3 className={styles.subhead}>
-          <span className={styles.dollar}>~/</span>
-          {dict.stack.oss}
-        </h3>
-        <p className={styles.ossIntro}>{dict.stack.ossIntro}</p>
-        <ul role="list" className={styles.repos}>
-          {repos.map((r) => (
-            <li key={r.name}>
-              <a href={r.url} target="_blank" rel="noreferrer" className={styles.repo}>
-                <span className={styles.repoName}>{r.name}</span>
-                <span className={`${styles.repoMeta} tabular`}>
-                  {r.lang} · ★ {r.stars}
-                </span>
-                <span className={styles.repoText}>{pick(r.text, lang)}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
       <div className={styles.tree}>
         <p className={styles.treeRoot}>~/stack</p>
         <ul role="list">

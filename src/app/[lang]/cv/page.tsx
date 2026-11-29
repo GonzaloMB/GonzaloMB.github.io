@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/cv/PrintButton";
+import { SocialIcons } from "@/components/cv/SocialIcons";
 import styles from "@/components/cv/Cv.module.css";
 import {
   certifications,
@@ -21,8 +22,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { getAllPosts } from "@/lib/posts";
 import { SITE_URL, alternates, localePath } from "@/lib/site";
 
-/** Posts the CV links to, in this order. */
-const CV_POSTS = ["k8s-aks-debugging", "grpc-guide", "nats-guide", "clean-code-cap"];
+/** Posts the CV links to, newest first: one each of product, AI tooling, cloud and SAP. */
+const CV_POSTS = ["hostforgames-game-server-hosting", "claude-multi-pro-max", "k8s-aks-debugging", "clean-code-cap"];
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -79,25 +80,19 @@ export default async function CvPage({ params }: { params: Promise<{ lang: strin
       <article className={styles.sheet} aria-label={t.title}>
         <header className={styles.head}>
           <div>
-            <h1 className={styles.name}>{person.name}</h1>
+            <div className={styles.nameRow}>
+              <h1 className={styles.name}>{person.name}</h1>
+              <SocialIcons github={links.github} linkedin={links.linkedin} site={links.site} className={styles.social} />
+            </div>
             {lang === "ko" && <p className={styles.nameKo}>{person.nameKo}</p>}
             <p className={styles.role}>{pick(person.role, lang)}</p>
             <p className={styles.current}>{t.current}</p>
           </div>
           <ul role="list" className={styles.contact}>
-            <li>{pick(person.location, lang)}</li>
             <li>
               <a href={`mailto:${links.email}`}>{links.email}</a>
             </li>
-            <li>
-              <a href={links.linkedin}>{strip(links.linkedin)}</a>
-            </li>
-            <li>
-              <a href={links.github}>{strip(links.github)}</a>
-            </li>
-            <li>
-              <a href={links.site}>{strip(links.site)}</a>
-            </li>
+            <li>{pick(person.location, lang)}</li>
           </ul>
         </header>
 
@@ -194,7 +189,7 @@ export default async function CvPage({ params }: { params: Promise<{ lang: strin
 
         <section className={styles.block}>
           <h2 className={styles.label}>{t.press}</h2>
-          <ul role="list" className={styles.refs}>
+          <ul role="list" className={`${styles.refs} ${styles.stacked}`}>
             {press.map((p) => {
               const link = pressLink(p, lang);
               return (

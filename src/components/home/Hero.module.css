@@ -360,8 +360,8 @@
 }
 
 :global(.js) .typed {
-  clip-path: inset(0 100% 0 0);
-  animation: type var(--t) steps(var(--n), end) var(--d) forwards;
+  clip-path: inset(0 0 0 0);
+  animation: type var(--t) steps(var(--n), end) var(--d) backwards;
 }
 
 @keyframes rise {
@@ -392,8 +392,50 @@
 }
 
 @keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
   to {
     clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ── rm -rf / : the screen powers off like a CRT ── */
+
+.halt {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #000;
+  animation: fade 120ms linear both;
+}
+
+.halt::after {
+  content: "";
+  width: 100vw;
+  height: 100vh;
+  background: var(--t-ink);
+  animation: crt-off 760ms var(--ease-in-out) 80ms both;
+}
+
+@keyframes crt-off {
+  0% {
+    transform: scale(1, 1);
+    opacity: 0.85;
+  }
+  45% {
+    transform: scale(1, 0.004);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.003, 0.004);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0, 0);
+    opacity: 0;
   }
 }
 

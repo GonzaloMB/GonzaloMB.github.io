@@ -4,9 +4,9 @@ import { ExperienceLog, type LogEntry } from "@/components/home/ExperienceLog";
 import { Hero } from "@/components/home/Hero";
 import styles from "@/components/home/Home.module.css";
 import { SectionHeading } from "@/components/home/SectionHeading";
-import { About, Contact, Footer, Stack, Systems, Writing } from "@/components/home/Sections";
+import { About, Contact, Footer, SideProjects, Stack, Systems, Writing } from "@/components/home/Sections";
 import { RevealRoot } from "@/components/motion/RevealRoot";
-import { experience, links, person } from "@/content/profile";
+import { experience, links, person, sideProjects } from "@/content/profile";
 import { formatMonth, isLocale, pick } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getAllPosts } from "@/lib/posts";
@@ -24,7 +24,10 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
-  const latest = getAllPosts(lang).slice(0, 3);
+  // Side projects already link their own write-ups, so Writing shows the rest.
+  const latest = getAllPosts(lang)
+    .filter((p) => !sideProjects.some((s) => s.post === p.slug))
+    .slice(0, 3);
 
   const entries: LogEntry[] = experience.map((r, i) => ({
     id: r.id,
@@ -42,6 +45,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
     { id: "about", ...s.about, body: <About lang={lang} dict={dict} /> },
     { id: "experience", ...s.experience, body: <ExperienceLog entries={entries} /> },
     { id: "systems", ...s.systems, tone: "blueprint", body: <Systems lang={lang} dict={dict} /> },
+    { id: "side", ...s.side, body: <SideProjects lang={lang} dict={dict} /> },
     { id: "stack", ...s.stack, body: <Stack lang={lang} dict={dict} /> },
     { id: "writing", ...s.writing, tone: "blueprint" as const, body: <Writing lang={lang} dict={dict} posts={latest} /> },
     { id: "contact", ...s.contact, body: <Contact lang={lang} dict={dict} /> },

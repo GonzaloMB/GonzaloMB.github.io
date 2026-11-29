@@ -2,8 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
-const W = 56;
+const W = 48;
 const H = 24;
+/** Projection scale. Every point projects to at most 0.75·K from the centre, so 30/15 always fits 48×24. */
+const KX = 30;
+const KY = 15;
 const SHADES = ".,-~:;=!*#$@";
 
 /** donut.c, rendered into a <pre>: a torus lit from behind the viewer, one luminance glyph per cell. */
@@ -23,8 +26,8 @@ function frame(A: number, B: number): string {
       const h = ct + 2;
       const D = 1 / (sp * h * sA + st * cA + 5);
       const t = sp * h * cA - st * sA;
-      const x = Math.floor(W / 2 + 24 * D * (cp * h * cB - t * sB));
-      const y = Math.floor(H / 2 + 12 * D * (cp * h * sB + t * cB));
+      const x = Math.floor(W / 2 + KX * D * (cp * h * cB - t * sB));
+      const y = Math.floor(H / 2 + KY * D * (cp * h * sB + t * cB));
       if (y < 0 || y >= H || x < 0 || x >= W) continue;
       const o = x + W * y;
       if (D <= depth[o]) continue;

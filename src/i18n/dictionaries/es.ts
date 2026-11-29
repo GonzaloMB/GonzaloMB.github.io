@@ -1,3 +1,5 @@
+import { careerYears } from "@/content/profile";
+
 import type { Dictionary } from "./en";
 
 const es: Dictionary = {
@@ -24,10 +26,10 @@ const es: Dictionary = {
   hero: {
     host: "gmb@seoul",
     cmdWhoami: "whoami",
-    cmdRole: "cat rol.txt",
-    cmdUptime: "uptime --carrera",
+    cmdRole: "cat role.txt",
+    cmdUptime: "uptime --career",
     role: "arquitecto cloud · ingeniero full-stack · sap + cloud-native",
-    uptime: "6+ años · madrid → seúl · manager en samil pwc genai",
+    uptime: `${careerYears()}+ años · madrid → seúl · manager en samil pwc genai`,
     hint: "escribe help y pulsa enter",
     inputLabel: "Comando de terminal",
     scroll: "scroll",
@@ -38,9 +40,11 @@ const es: Dictionary = {
       "  whoami      quién hay detrás de esta terminal",
       "  work        ir a experiencia",
       "  systems     cosas que he construido",
+      "  side        proyectos personales",
       "  stack       herramientas y certificaciones",
       "  blog        abrir las notas de ingeniería",
       "  cv          abrir el CV imprimible",
+      "  download    descargar el CV en PDF",
       "  contact     cómo contactarme",
       "  lang <xx>   cambiar idioma (en · es · ko)",
       "  matrix      activar/desactivar la lluvia",
@@ -50,20 +54,23 @@ const es: Dictionary = {
     whoami: "Gonzalo Meana Balseiro. Mis amigos me llaman Gon. Arquitecto cloud e ingeniero full-stack español afincado en Seúl.",
     contact: "email {email} · linkedin /in/gonzalo-meana-balseiro · github @GonzaloMB",
     sudo: "permiso denegado. las ofertas de trabajo se gestionan por email: {email}",
-    ls: "about.txt  work/  systems/  stack/  blog/  cv.pdf",
+    ls: "about.txt  work/  systems/  side-projects/  stack/  blog/  cv.pdf",
     opening: "abriendo {target} …",
     jumping: "→ {target}",
     matrixOn: "lluvia: on",
     matrixOff: "lluvia: off",
     langUsage: "uso: lang en | es | ko",
+    download: "descargando cv.pdf … elige “Guardar como PDF” en el diálogo de impresión",
+    halt: "zsh: conexión con gonzalomb.github.io cerrada.",
   },
   sections: {
     about: { title: "whoami", cmd: "cat about.txt" },
-    experience: { title: "Experiencia", cmd: "git log --graph --carrera" },
-    systems: { title: "Sistemas", cmd: "ls ~/sistemas --esquema" },
+    experience: { title: "Experiencia", cmd: "git log --graph --career" },
+    systems: { title: "Sistemas", cmd: "ls ~/systems --schematic" },
+    side: { title: "Side projects", cmd: "ls -l ~/side-projects" },
     stack: { title: "Stack", cmd: "tree ~/stack" },
-    press: { title: "Prensa", cmd: "grep -ri gonzalo /var/noticias" },
-    writing: { title: "Escritos", cmd: "ls ~/blog | head -3" },
+    press: { title: "Prensa", cmd: "grep -ri gonzalo /var/news" },
+    writing: { title: "Escritos", cmd: "ls ~/blog | grep -v side-projects | head -3" },
     contact: { title: "Contacto", cmd: "ping gonzalo" },
   },
   about: {
@@ -75,7 +82,7 @@ const es: Dictionary = {
       languages: "idiomas",
     },
     nowValue: "Manager · Samil PwC GenAI",
-    experienceValue: "6+ años · desde 2019",
+    experienceValue: `${careerYears()}+ años · desde 2019`,
     focusValue: "arquitectura cloud · ingeniería",
     torusLabel: "Toro ASCII girando. Al hacer scroll gira más rápido.",
   },
@@ -86,9 +93,15 @@ const es: Dictionary = {
     intro: "Arquitecturas que he diseñado y construido, SAP y no SAP, dibujadas como esquemas. El trabajo con clientes va resumido, no revelado.",
     stack: "stack",
   },
-  stack: {
+  side: {
+    intro: "Lo que construyo fuera del horario. Pasa el ratón o toca un proyecto para dibujarlo.",
+    visit: "visitar",
+    repo: "repo",
+    writeUp: "leer el artículo",
     oss: "código abierto",
-    ossIntro: "Repositorios públicos: ejemplos de SAP CAP, UI5 y Fiori, y las herramientas con las que trabajo cada día.",
+    figure: "Dibujo ASCII del proyecto seleccionado",
+  },
+  stack: {
     certifications: "certificaciones",
     education: "formación",
     languages: "idiomas",

@@ -47,6 +47,17 @@ export const summary: L10n = {
   ko: "2019년부터 프로덕션 시스템을 만들어 온 클라우드 아키텍트이자 풀스택 엔지니어입니다. 아키텍처와 클라우드 인프라부터 API와 프론트엔드까지 책임지며, 분산 마이크로서비스, 이벤트 기반 설계, LLM·에이전트·검색 기반 AI 플랫폼을 전문으로 합니다. 모호한 요구사항을 안전하고 관측 가능하며 운영하기 쉬운 시스템으로 만드는 엔지니어링 매니저입니다.",
 };
 
+/** First day of the first role. Every "N+ years" on the site counts from here. */
+export const CAREER_START = "2019-07";
+
+/** Whole years since CAREER_START. Read at build time; the deploy workflow rebuilds monthly, so it stays current. */
+export function careerYears(now = new Date()): number {
+  const [y, m] = CAREER_START.split("-").map(Number);
+  return Math.floor((now.getUTCFullYear() * 12 + now.getUTCMonth() - (y * 12 + m - 1)) / 12);
+}
+
+const years = careerYears();
+
 /** Lead lines for the CV, right under the profile. */
 export const highlights: L10n[] = [
   {
@@ -65,9 +76,9 @@ export const highlights: L10n[] = [
     ko: "팀의 번역 연구를 바탕으로 Business Report Translation 구축: WMT 2024 특허 부문 1위, 마이애미 EMNLP 2024 발표.",
   },
   {
-    en: "6+ years of international experience with teams and clients in South Korea, Spain, the United Kingdom, Mexico and the United States.",
-    es: "Más de 6 años de experiencia internacional con equipos y clientes de Corea del Sur, España, Reino Unido, México y Estados Unidos.",
-    ko: "한국, 스페인, 영국, 멕시코, 미국의 팀·고객과 함께한 6년 이상의 글로벌 경험.",
+    en: `${years}+ years of international experience with teams and clients in South Korea, Spain, the United Kingdom, Australia, Mexico and the United States.`,
+    es: `Más de ${years} años de experiencia internacional con equipos y clientes de Corea del Sur, España, Reino Unido, Australia, México y Estados Unidos.`,
+    ko: `한국, 스페인, 영국, 호주, 멕시코, 미국의 팀·고객과 함께한 ${years}년 이상의 글로벌 경험.`,
   },
 ];
 
@@ -132,9 +143,9 @@ export const experience: Role[] = [
       {
         name: "Business Report Translation",
         text: {
-          en: "Built an LLM translation platform for business and financial reports (SvelteKit/TypeScript, Python, Azure) with expert glossaries and terminology selection. The team's model ranked #1 in the WMT 2024 patent task; research presented at EMNLP 2024.",
-          es: "Desarrollé una plataforma de traducción con LLM para informes empresariales y financieros (SvelteKit/TypeScript, Python, Azure) con glosarios expertos y selección terminológica. El modelo del equipo quedó #1 en la tarea de patentes de WMT 2024; investigación presentada en EMNLP 2024.",
-          ko: "전문가 용어집과 용어 선택을 갖춘 비즈니스·재무 보고서 LLM 번역 플랫폼 구축(SvelteKit/TypeScript, Python, Azure). 팀 모델이 WMT 2024 특허 부문 1위, EMNLP 2024에서 연구 발표.",
+          en: "Built an LLM translation platform for business and financial reports (SvelteKit/TypeScript, Python, NATS JetStream, Azure) with expert glossaries and terminology selection. The team's model ranked #1 in the WMT 2024 patent task; research presented at EMNLP 2024.",
+          es: "Desarrollé una plataforma de traducción con LLM para informes empresariales y financieros (SvelteKit/TypeScript, Python, NATS JetStream, Azure) con glosarios expertos y selección terminológica. El modelo del equipo quedó #1 en la tarea de patentes de WMT 2024; investigación presentada en EMNLP 2024.",
+          ko: "전문가 용어집과 용어 선택을 갖춘 비즈니스·재무 보고서 LLM 번역 플랫폼 구축(SvelteKit/TypeScript, Python, NATS JetStream, Azure). 팀 모델이 WMT 2024 특허 부문 1위, EMNLP 2024에서 연구 발표.",
         },
       },
       {
@@ -178,17 +189,17 @@ export const experience: Role[] = [
     start: "2022-09",
     end: "2024-06",
     title: {
-      en: "Consultant · Full-Stack Engineer, SAP BTP",
-      es: "Consultor · Ingeniero Full-Stack, SAP BTP",
-      ko: "컨설턴트 · 풀스택 엔지니어, SAP BTP",
+      en: "Consultant Developer · Full-Stack & Cloud, SAP BTP",
+      es: "Consultor desarrollador · Full-Stack y Cloud, SAP BTP",
+      ko: "컨설턴트 개발자 · 풀스택·클라우드, SAP BTP",
     },
     projects: [
       {
-        name: "Oil & Gas",
+        name: "Keystone · Woodside",
         text: {
-          en: "Built a clean-core migration to SAP BTP: standard transactions stay on-premise, while custom Z developments were rebuilt on CAP (Node.js) and HANA scripts connected to it. Launchpad with XSUAA and per-app roles, customised Fiori Elements and freestyle UI5 apps and reports, HDI containers for local development, CI/CD with MTA.",
-          es: "Migración clean core a SAP BTP: las transacciones estándar siguen on-premise y los desarrollos Z pasan a CAP (Node.js) y scripts HANA conectados a él. Launchpad con XSUAA y roles por app, Fiori Elements personalizado, UI5 freestyle e informes, contenedores HDI para desarrollo local y CI/CD con MTA.",
-          ko: "SAP BTP 클린 코어 마이그레이션 구축: 표준 트랜잭션은 온프레미스에 두고, Z 커스텀 개발은 온프레미스와 연결된 CAP(Node.js)와 HANA 스크립트로 재구축. XSUAA·앱별 역할의 런치패드, 커스터마이징한 Fiori Elements·프리스타일 UI5 앱과 리포트, 로컬 개발용 HDI 컨테이너, MTA 기반 CI/CD.",
+          en: "Clean-core migration of Woodside's on-premise SAP system (energy, Australia) to SAP BTP and HANA Cloud: standard transactions stay on-premise, custom Z developments rebuilt on CAP (Node.js) and HANA scripts connected to it. Launchpad with XSUAA and per-app roles, customised Fiori Elements and freestyle UI5 apps and reports, HDI containers for local development, CI/CD with MTA.",
+          es: "Migración clean core del SAP on-premise de Woodside (energía, Australia) a SAP BTP y HANA Cloud: el estándar sigue on-premise y los desarrollos Z pasan a CAP (Node.js) y scripts HANA conectados a él. Launchpad con XSUAA y roles por app, Fiori Elements personalizado, UI5 freestyle e informes, contenedores HDI en local y CI/CD con MTA.",
+          ko: "Woodside(호주 에너지 기업)의 온프레미스 SAP를 SAP BTP·HANA Cloud로 클린 코어 마이그레이션: 표준 트랜잭션은 온프레미스에 두고, Z 커스텀 개발은 온프레미스와 연결된 CAP(Node.js)와 HANA 스크립트로 재구축. XSUAA·앱별 역할의 런치패드, 커스터마이징한 Fiori Elements·프리스타일 UI5 앱과 리포트, 로컬 개발용 HDI 컨테이너, MTA 기반 CI/CD.",
         },
       },
       {
@@ -202,55 +213,85 @@ export const experience: Role[] = [
       {
         name: "Innovation · seasonal staffing",
         text: {
-          en: "Built an employment-management app for seasonal contracts with an AppGyver frontend, CAP (Node.js) backend and SQL database, delivered with Agile and Jira.",
-          es: "Desarrollé una app de gestión de empleo para contratos de temporada con frontend en AppGyver, backend CAP (Node.js) y base de datos SQL, con metodología Agile y Jira.",
-          ko: "AppGyver 프론트엔드, CAP(Node.js) 백엔드, SQL DB로 계절 계약직 고용 관리 앱 구축. Agile과 Jira로 진행.",
+          en: "Built a profile and job-offer manager for seasonal staff: AppGyver frontend, CAP (Node.js) backend and SQL database, delivered with Agile and Jira.",
+          es: "Desarrollé un gestor de perfiles y ofertas de trabajo para fijos discontinuos: frontend en AppGyver, backend CAP (Node.js) y base de datos SQL, con Agile y Jira.",
+          ko: "계절 고용직을 위한 프로필·채용 공고 관리 앱 구축: AppGyver 프론트엔드, CAP(Node.js) 백엔드, SQL DB, Agile과 Jira로 진행.",
         },
       },
     ],
   },
   {
-    id: "unisys",
+    id: "unisys-ui5",
     company: "Unisys",
     city: madrid,
-    start: "2019-07",
+    start: "2021-01",
     end: "2022-09",
     title: {
-      en: "Consultant · Full-Stack Engineer & SAP Basis",
-      es: "Consultor · Ingeniero Full-Stack y SAP Basis",
-      ko: "컨설턴트 · 풀스택 엔지니어 & SAP Basis",
+      en: "SAP UI5 & Fiori UX Analyst-Developer",
+      es: "Analista-desarrollador UX, SAP UI5 y Fiori",
+      ko: "SAP UI5·Fiori UX 분석가·개발자",
     },
     projects: [
       {
         name: "Repsol RIGEL",
         text: {
-          en: "Built maintenance tables with CDS and Fiori Elements extended with UI5, and a UI5 tool for laboratory hours integrated with SAP CO.",
-          es: "Desarrollé tablas de mantenimiento con CDS y Fiori Elements extendido con UI5, y una herramienta UI5 de horas de laboratorio integrada con SAP CO.",
-          ko: "CDS와 UI5로 확장한 Fiori Elements 유지보수 테이블, SAP CO와 연동된 실험실 근무시간 UI5 도구 개발.",
+          en: "Built maintenance tables with CDS and Fiori Elements list reports extended with UI5, and UI5 tools that moved laboratory hours into SAP CO, where they become euros to allocate across areas.",
+          es: "Tablas de mantenimiento con CDS y list reports de Fiori Elements extendidos con UI5, y herramientas UI5 que llevaron las horas de laboratorio a SAP CO, donde se convierten en euros para repartir entre áreas.",
+          ko: "CDS와 UI5로 확장한 Fiori Elements 리스트 리포트 유지보수 테이블, 실험실 근무시간을 SAP CO로 옮겨 금액으로 환산·부서 간 배분하는 UI5 도구 개발.",
         },
       },
       {
         name: "Repsol ADA",
         text: {
-          en: "Built approval-flow management under regulation 060 with CDS, BOPF, Fiori Elements and SAPUI5.",
-          es: "Desarrollé la gestión de flujos de aprobación según la normativa 060 con CDS, BOPF, Fiori Elements y SAPUI5.",
-          ko: "CDS, BOPF, Fiori Elements, SAPUI5로 규정 060 승인 흐름 관리 개발.",
+          en: "Built project approvals under Regulation 060 on investments, divestments and expenses (CDS, BOPF, Fiori Elements, SAPUI5), with mobile access and SAP and non-SAP integration.",
+          es: "Aprobación de proyectos según el Reglamento 060 de inversiones, desinversiones y gastos (CDS, BOPF, Fiori Elements, SAPUI5), con acceso móvil e integración SAP y no SAP.",
+          ko: "투자·매각·비용에 관한 규정 060에 따른 프로젝트 승인 개발(CDS, BOPF, Fiori Elements, SAPUI5), 모바일 지원과 SAP·비SAP 연동.",
         },
       },
       {
         name: "Naturgy",
         text: {
-          en: "Migrated SAP PPM to Fiori Elements, with UI5 extensions for file upload and validation.",
-          es: "Migré SAP PPM a Fiori Elements, con extensiones UI5 para carga y validación de ficheros.",
-          ko: "SAP PPM을 Fiori Elements로 마이그레이션하고 파일 업로드·검증용 UI5 확장 개발.",
+          en: "Moved SAP PPM to a Fiori Elements list report (CDS, BOPF), extended with UI5 for file upload and validation.",
+          es: "Migré SAP PPM a un list report de Fiori Elements (CDS, BOPF), extendido con UI5 para carga y validación de ficheros.",
+          ko: "SAP PPM을 Fiori Elements 리스트 리포트(CDS, BOPF)로 이전하고 파일 업로드·검증용 UI5 확장 개발.",
+        },
+      },
+    ],
+  },
+  {
+    id: "unisys-basis",
+    company: "Unisys",
+    city: madrid,
+    start: CAREER_START,
+    end: "2020-12",
+    title: {
+      en: "Systems Technician · SAP Basis NetWeaver Consultant",
+      es: "Técnico de sistemas · Consultor SAP Basis NetWeaver",
+      ko: "시스템 엔지니어 · SAP Basis NetWeaver 컨설턴트",
+    },
+    projects: [
+      {
+        name: "Heineken (MX)",
+        text: {
+          en: "Assessed SAP vendor management: mapped the previous vendor's tasks, proposed improvements, routed tickets between maintenance and Basis and wrote one team how-to.",
+          es: "Assessment de SAP Vendor Management: tareas del proveedor anterior, propuestas de mejora, tickets entre mantenimiento y Basis y un how-to único del equipo.",
+          ko: "SAP 벤더 관리 평가: 이전 벤더 업무 정리, 개선안 제안, 유지보수·Basis 간 티켓 처리, 팀 how-to 문서 통합.",
         },
       },
       {
-        name: "Heineken · Montesano",
+        name: "Heineken (US)",
         text: {
-          en: "Ran SAP Basis engagements: vendor-management evaluation and process documentation (Heineken Mexico), Solution Manager monitoring and EWA analysis (Heineken USA), and a technical audit (Montesano).",
-          es: "Proyectos de SAP Basis: evaluación de gestión de proveedores y documentación de procesos (Heineken México), monitorización con Solution Manager y análisis EWA (Heineken USA) y auditoría técnica (Montesano).",
-          ko: "SAP Basis 업무: 공급업체 관리 평가와 프로세스 문서화(Heineken 멕시코), Solution Manager 모니터링과 EWA 분석(Heineken 미국), 기술 감사(Montesano).",
+          en: "OCC monitoring with Solution Manager, user administration and EWA report analysis.",
+          es: "Monitorización OCC con Solution Manager, alta de usuarios y análisis de informes EWA.",
+          ko: "Solution Manager 기반 OCC 모니터링, 사용자 생성, EWA 리포트 분석.",
+        },
+      },
+      {
+        name: "Montesano",
+        text: {
+          en: "SAP system audits, EWA analysis and technical reports.",
+          es: "Auditorías de sistemas SAP, análisis EWA e informes técnicos.",
+          ko: "SAP 시스템 감사, EWA 분석, 기술 리포트 작성.",
         },
       },
     ],
@@ -344,7 +385,7 @@ edge writer -> slides`,
       es: "Traducción de informes empresariales que mantiene exacta la terminología del dominio, con glosarios expertos y un paso de selección de términos antes del LLM. Presentado en EMNLP 2024 en Miami.",
       ko: "전문가 용어집과 LLM 이전의 용어 선택 단계로 도메인 용어를 정확하게 지키는 비즈니스 보고서 번역. 마이애미 EMNLP 2024에서 발표.",
     },
-    stack: ["SvelteKit", "TypeScript", "Python", "Azure", "LLM"],
+    stack: ["SvelteKit", "TypeScript", "Python", "NATS JetStream", "Azure", "LLM"],
     diagram: `
 group 1,0 2x3 "backend · Azure"
 node user  0,0 "analyst" actor
@@ -393,14 +434,14 @@ edge vec -> llm "top-k"
 edge llm -> answer`,
   },
   {
-    id: "oilgas",
-    name: "Oil & Gas · Clean Core on BTP",
-    org: "Deloitte",
+    id: "keystone",
+    name: "Keystone · Clean Core on BTP",
+    org: "Deloitte · Woodside",
     year: "2022–24",
     text: {
-      en: "Clean-core migration to SAP BTP: standard transactions stay on-premise, custom Z developments rebuilt on CAP and HANA Cloud, behind a launchpad with per-app roles.",
-      es: "Migración clean core a SAP BTP: las transacciones estándar se quedan on-premise y los desarrollos Z se reconstruyen en CAP y HANA Cloud, tras un launchpad con roles por aplicación.",
-      ko: "SAP BTP 클린 코어 마이그레이션: 표준 트랜잭션은 온프레미스에 두고, Z 커스텀 개발은 CAP와 HANA Cloud로 재구축해 앱별 역할을 갖춘 런치패드로 제공.",
+      en: "Clean-core migration to SAP BTP for Woodside (Australia): standard transactions stay on-premise, custom Z developments rebuilt on CAP and HANA Cloud, behind a launchpad with per-app roles.",
+      es: "Migración clean core a SAP BTP para Woodside (Australia): las transacciones estándar se quedan on-premise y los desarrollos Z se reconstruyen en CAP y HANA Cloud, tras un launchpad con roles por aplicación.",
+      ko: "Woodside(호주)를 위한 SAP BTP 클린 코어 마이그레이션: 표준 트랜잭션은 온프레미스에 두고, Z 커스텀 개발은 CAP와 HANA Cloud로 재구축해 앱별 역할을 갖춘 런치패드로 제공.",
     },
     stack: ["CAP", "HANA Cloud", "XSUAA", "Fiori Elements", "UI5", "MTA"],
     diagram: `
@@ -454,7 +495,10 @@ edge cap <-> hana`,
   },
 ];
 
-export type Repo = { name: string; url: string; stars: number; lang: string; text: L10n };
+/** What the home page's Side projects section draws for each project. */
+export type Figure = "planet" | "chain" | "plant" | "saucer" | "ripple" | "jellyfish" | "lorenz";
+
+export type Repo = { name: string; url: string; stars: number; lang: string; text: L10n; figure: Figure };
 
 export const repos: Repo[] = [
   {
@@ -462,6 +506,7 @@ export const repos: Repo[] = [
     url: "https://github.com/GonzaloMB/z_demo_flight_cds",
     stars: 12,
     lang: "ABAP CDS",
+    figure: "saucer",
     text: {
       en: "Analytical List Page with ABAP CDS views and annotations.",
       es: "Analytical List Page con vistas ABAP CDS y anotaciones.",
@@ -473,6 +518,7 @@ export const repos: Repo[] = [
     url: "https://github.com/GonzaloMB/SmartTable-App-UI5",
     stars: 10,
     lang: "UI5",
+    figure: "ripple",
     text: {
       en: "A SmartTable app built from scratch.",
       es: "Una app con SmartTable desde cero.",
@@ -484,6 +530,7 @@ export const repos: Repo[] = [
     url: "https://github.com/GonzaloMB/Upload-CSV_SAP-CAP",
     stars: 7,
     lang: "CAP",
+    figure: "jellyfish",
     text: {
       en: "Bulk CSV upload for an extended Fiori Elements app on CAP.",
       es: "Carga masiva de CSV para una app Fiori Elements extendida sobre CAP.",
@@ -495,33 +542,76 @@ export const repos: Repo[] = [
     url: "https://github.com/GonzaloMB/smartchart_pdf_print_ui5",
     stars: 3,
     lang: "UI5",
+    figure: "lorenz",
     text: {
       en: "Print a SmartChart from an Analytical List Page to PDF.",
       es: "Imprimir a PDF un SmartChart de una Analytical List Page.",
       ko: "Analytical List Page의 SmartChart를 PDF로 인쇄.",
     },
   },
+];
+
+export type SideProject = {
+  name: string;
+  url: string;
+  /** Running for real customers, as opposed to an open-source tool. */
+  live: boolean;
+  kind: L10n;
+  text: L10n;
+  stack: string[];
+  /** Slug of the blog post that tells the story. */
+  post: string;
+  /** Short right-hand column in the home page's listing. */
+  tagline: L10n;
+  /** How the home page draws it. */
+  figure: Figure;
+};
+
+export const sideProjects: SideProject[] = [
+  {
+    name: "HostForGames",
+    url: "https://www.hostforgames.com",
+    live: true,
+    kind: { en: "live · game-server hosting", es: "en producción · hosting de juegos", ko: "운영 중 · 게임 서버 호스팅" },
+    text: {
+      en: "Game-server hosting with 100+ users. From payment to a running server, automated: PayPal, Pterodactyl and Docker, with Cloudflare in front.",
+      es: "Hosting de servidores de juegos con más de 100 usuarios. Del pago al servidor encendido, automatizado: PayPal, Pterodactyl y Docker, con Cloudflare delante.",
+      ko: "100명 이상이 쓰는 게임 서버 호스팅. 결제부터 서버 실행까지 자동화: PayPal, Pterodactyl, Docker, 그리고 앞단의 Cloudflare.",
+    },
+    stack: ["SvelteKit", "SQLite", "Pterodactyl", "Docker", "Cloudflare"],
+    post: "hostforgames-game-server-hosting",
+    tagline: { en: "100+ users", es: "+100 usuarios", ko: "사용자 100명+" },
+    figure: "planet",
+  },
   {
     name: "claude-multi",
     url: "https://github.com/GonzaloMB/claude-multi",
-    stars: 3,
-    lang: "TypeScript",
+    live: false,
+    kind: { en: "open source · Claude Code", es: "open source · Claude Code", ko: "오픈소스 · Claude Code" },
     text: {
-      en: "Run several Claude Code accounts as one session.",
-      es: "Usa varias cuentas de Claude Code como una sola sesión.",
-      ko: "여러 Claude Code 계정을 하나의 세션처럼 사용.",
+      en: "Two or more Claude Pro accounts as one Claude Code session: when one hits its limit, the conversation carries on in the next.",
+      es: "Dos o más cuentas Claude Pro como una sola sesión de Claude Code: cuando una llega al límite, la conversación sigue en la siguiente.",
+      ko: "Claude Pro 계정 여러 개를 하나의 Claude Code 세션처럼: 한 계정이 한도에 닿으면 대화가 다음 계정에서 이어집니다.",
     },
+    stack: ["zsh", "TypeScript", "Claude Code"],
+    post: "claude-multi-pro-max",
+    tagline: { en: "N× Claude Pro", es: "N× Claude Pro", ko: "Claude Pro N개" },
+    figure: "chain",
   },
   {
     name: "gonnawork",
     url: "https://github.com/GonzaloMB/gonnawork",
-    stars: 3,
-    lang: "macOS",
+    live: false,
+    kind: { en: "open source · macOS", es: "open source · macOS", ko: "오픈소스 · macOS" },
     text: {
-      en: "My macOS setup: Ghostty, zsh and nvim in one command.",
-      es: "Mi entorno macOS: Ghostty, zsh y nvim en un comando.",
-      ko: "Ghostty, zsh, nvim macOS 환경을 명령어 하나로 설치.",
+      en: "My macOS workspace as code: one idempotent installer for the terminal, the dotfiles and a Herdr layout for coding with agents.",
+      es: "Mi entorno macOS como código: un instalador idempotente para la terminal, los dotfiles y un layout de Herdr para programar con agentes.",
+      ko: "코드로 관리하는 macOS 작업 환경: 터미널, dotfiles, 에이전트 코딩용 Herdr 레이아웃을 설치하는 멱등성 있는 스크립트 하나.",
     },
+    stack: ["zsh", "Herdr", "Homebrew", "Neovim"],
+    post: "gonnawork-macos-workspace",
+    tagline: { en: "macOS setup", es: "entorno macOS", ko: "macOS 환경" },
+    figure: "plant",
   },
 ];
 
@@ -529,12 +619,17 @@ export const skills: { group: string; label: L10n; items: string[] }[] = [
   {
     group: "architecture",
     label: { en: "Architecture", es: "Arquitectura", ko: "아키텍처" },
-    items: ["Microservices", "Multi-agent systems", "RAG", "Event-driven (NATS)", "gRPC", "Streaming (SSE)"],
+    items: ["Microservices", "Multi-agent systems", "RAG", "Event-driven", "gRPC", "Streaming (SSE)", "Idempotency", "Distributed locks"],
+  },
+  {
+    group: "messaging",
+    label: { en: "Messaging", es: "Mensajería", ko: "메시징" },
+    items: ["NATS", "JetStream", "Redis Streams", "Azure Queue Storage"],
   },
   {
     group: "cloud",
     label: { en: "Cloud", es: "Cloud", ko: "클라우드" },
-    items: ["Azure", "Kubernetes (AKS)", "Docker", "CI/CD", "SAP BTP"],
+    items: ["Azure", "Kubernetes (AKS)", "Docker", "CI/CD", "Entra ID", "IAM", "SAP BTP"],
   },
   {
     group: "ai",
@@ -559,7 +654,7 @@ export const skills: { group: string; label: L10n; items: string[] }[] = [
   {
     group: "data",
     label: { en: "Data", es: "Datos", ko: "데이터" },
-    items: ["SQL", "HANA", "MongoDB"],
+    items: ["SQL", "HANA", "MongoDB", "Redis"],
   },
 ];
 

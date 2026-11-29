@@ -1,3 +1,5 @@
+import { careerYears } from "@/content/profile";
+
 import type { Dictionary } from "./en";
 
 const ko: Dictionary = {
@@ -27,7 +29,7 @@ const ko: Dictionary = {
     cmdRole: "cat role.txt",
     cmdUptime: "uptime --career",
     role: "클라우드 아키텍트 · 풀스택 엔지니어 · sap + 클라우드 네이티브",
-    uptime: "6년 이상 · 마드리드 → 서울 · 삼일PwC GenAI 매니저",
+    uptime: `${careerYears()}년 이상 · 마드리드 → 서울 · 삼일PwC GenAI 매니저`,
     hint: "help 를 입력하고 enter",
     inputLabel: "터미널 명령어",
     scroll: "스크롤",
@@ -38,9 +40,11 @@ const ko: Dictionary = {
       "  whoami      이 터미널 뒤에 있는 사람",
       "  work        경력으로 이동",
       "  systems     만든 시스템들",
+      "  side        사이드 프로젝트",
       "  stack       기술 스택과 자격증",
       "  blog        엔지니어링 노트 열기",
       "  cv          인쇄용 이력서 열기",
+      "  download    이력서를 PDF로 저장",
       "  contact     연락 방법",
       "  lang <xx>   언어 변경 (en · es · ko)",
       "  matrix      비 효과 켜기/끄기",
@@ -50,20 +54,23 @@ const ko: Dictionary = {
     whoami: "곤살로 메아나 발세이로. 친구들은 Gon이라고 부릅니다. 서울에서 일하는 스페인 출신 클라우드 아키텍트이자 풀스택 엔지니어.",
     contact: "email {email} · linkedin /in/gonzalo-meana-balseiro · github @GonzaloMB",
     sudo: "권한 거부. 채용 문의는 이메일로 받습니다: {email}",
-    ls: "about.txt  work/  systems/  stack/  blog/  cv.pdf",
+    ls: "about.txt  work/  systems/  side-projects/  stack/  blog/  cv.pdf",
     opening: "{target} 여는 중 …",
     jumping: "→ {target}",
     matrixOn: "비: 켜짐",
     matrixOff: "비: 꺼짐",
     langUsage: "사용법: lang en | es | ko",
+    download: "cv.pdf 다운로드 중 … 인쇄 창에서 “PDF로 저장”을 선택하세요",
+    halt: "zsh: gonzalomb.github.io 연결이 종료되었습니다.",
   },
   sections: {
     about: { title: "whoami", cmd: "cat about.txt" },
     experience: { title: "경력", cmd: "git log --graph --career" },
     systems: { title: "시스템", cmd: "ls ~/systems --schematic" },
+    side: { title: "사이드 프로젝트", cmd: "ls -l ~/side-projects" },
     stack: { title: "스택", cmd: "tree ~/stack" },
     press: { title: "언론", cmd: "grep -ri gonzalo /var/news" },
-    writing: { title: "글", cmd: "ls ~/blog | head -3" },
+    writing: { title: "글", cmd: "ls ~/blog | grep -v side-projects | head -3" },
     contact: { title: "연락처", cmd: "ping gonzalo" },
   },
   about: {
@@ -75,7 +82,7 @@ const ko: Dictionary = {
       languages: "언어",
     },
     nowValue: "매니저 · 삼일PwC GenAI 팀",
-    experienceValue: "6년 이상 · 2019년부터",
+    experienceValue: `${careerYears()}년 이상 · 2019년부터`,
     focusValue: "클라우드 아키텍처 · 엔지니어링",
     torusLabel: "회전하는 ASCII 토러스. 스크롤하면 더 빨리 돕니다.",
   },
@@ -86,9 +93,15 @@ const ko: Dictionary = {
     intro: "제가 설계하고 구축한 SAP·비SAP 아키텍처를 도식으로 그렸습니다. 고객 프로젝트는 요약만 하고 세부 내용은 공개하지 않습니다.",
     stack: "스택",
   },
-  stack: {
+  side: {
+    intro: "퇴근 후에 만드는 것들. 프로젝트에 마우스를 올리거나 탭하면 그려집니다.",
+    visit: "방문",
+    repo: "저장소",
+    writeUp: "글 읽기",
     oss: "오픈 소스",
-    ossIntro: "공개 저장소: SAP CAP·UI5·Fiori 예제와 매일 쓰는 도구들.",
+    figure: "선택한 프로젝트의 ASCII 그림",
+  },
+  stack: {
     certifications: "자격증",
     education: "학력",
     languages: "언어",

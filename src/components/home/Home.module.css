@@ -178,11 +178,13 @@
   display: grid;
   justify-items: center;
   gap: 12px;
+  container-type: inline-size;
 }
 
 .torus {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: clamp(8px, 1vw, 11.5px);
+  /* 48 columns of ~0.6em: the drawing fills the column, up to 16px glyphs */
+  font-size: min(100cqi / 30, 16px);
   line-height: 1.12;
   color: var(--t-accent);
   opacity: 0.72;
@@ -322,51 +324,168 @@
   }
 }
 
-.ossIntro {
-  margin-top: 6px;
-  font-size: 13px;
-  color: var(--dim);
+/* ───────────── side projects ───────────── */
+
+/* the listing and its details on the left, the drawing on the right, like whoami */
+.sideLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
 }
 
-.repos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 32px;
-  margin-top: 20px;
+.lsTotal {
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.lsList {
   border-top: 1px solid var(--line);
 }
 
-/* name and meta share the first line; the description gets the full width below */
-.repo {
+/* one line of `ls -l`: status, name, and a short note on the right */
+.lsRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 7ch minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 4px 16px;
-  padding: 14px 0;
+  gap: 16px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
   border-bottom: 1px solid var(--line);
-}
-
-.repoName {
-  color: var(--ink);
+  background: none;
+  font: inherit;
   font-size: 14px;
-  overflow-wrap: anywhere;
+  text-align: left;
+  color: var(--dim);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
-.repoText {
-  grid-column: 1 / -1;
-  font-size: 12.5px;
+/* hovering or focusing a row previews it: a faint wash and a brighter name */
+.lsRow:hover,
+.lsRow:focus-visible {
+  background: rgb(255 255 255 / 0.035);
+}
+
+/* a click pins it: accent bar, fill and name, kept while previewing the others */
+.lsRow[aria-pressed="true"] {
+  background: var(--t-accent-wash);
+  box-shadow: inset 2px 0 0 var(--t-accent);
+}
+
+.lsTag {
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.lsTag::before {
+  content: "○ ";
+}
+
+.lsTag[data-live]::before {
+  content: "● ";
+  color: var(--accent);
+}
+
+.lsName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.lsRow[aria-pressed="true"] .lsName {
+  color: var(--t-accent);
+}
+
+.lsMeta {
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--faint);
+}
+
+.sideDetails {
+  display: grid;
+  margin-top: 24px;
+}
+
+/* every detail shares one cell, so switching projects never changes the height.
+   `.js` covers the first paint; `data-ready` keeps it once React runs, even if <html> loses that class. */
+:global(.js) .sideDetail,
+.sideDetails[data-ready] .sideDetail {
+  grid-area: 1 / 1;
+}
+
+:global(.js) .sideDetail:not([data-active]),
+.sideDetails[data-ready] .sideDetail:not([data-active]) {
+  visibility: hidden;
+}
+
+.sideDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sideDetail[data-active] {
+  animation: detail-in 240ms ease-out;
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.sideKind {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.sideText {
+  font-family: var(--font-sans-stack);
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--dim);
 }
 
-.repoMeta {
-  font-size: 11px;
+.sideStack {
+  font-size: 11.5px;
   color: var(--faint);
-  white-space: nowrap;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .repo:hover .repoName {
-    color: var(--accent);
+.sideLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 13px;
+}
+
+/* the side projects' drawings: 80 columns in the same box as the torus, so twice the detail */
+.art {
+  font-size: min(100cqi / 49, 11px);
+}
+
+@media (max-width: 960px) {
+  .sideLayout {
+    grid-template-columns: 1fr;
+  }
+  /* the drawing goes first on narrow screens, so tapping a row shows it */
+  .sideFigure {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sideDetail[data-active] {
+    animation: none;
   }
 }
 
@@ -716,13 +835,9 @@
   .writing {
     grid-template-columns: 1fr;
   }
-  .torusWrap {
-    justify-items: start;
-  }
 }
 
 @media (max-width: 720px) {
-  .repos,
   .sideRow {
     grid-template-columns: 1fr;
   }

@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { fmt, isLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { localePath } from "@/lib/site";
@@ -46,6 +47,37 @@ type Props = {
 
 const CHAR_MS = 30;
 
+/** The folders `ls` prints, and the home page section each one is. */
+const DIRS: Record<string, string> = {
+  work: "experience",
+  systems: "systems",
+  "side-projects": "side",
+  stack: "stack",
+  blog: "writing",
+};
+
+/** `rm -rf /` and its cousins: any rm whose flags include both r and f, aimed at the root. */
+const RM_ROOT = /^(sudo\s+)?rm\s+-(?=[a-z]*r)(?=[a-z]*f)[a-z]+(\s+--no-preserve-root)?\s+\/\*?$/i;
+
+/** What `rm -v` would print on the way down. Nothing is deleted; the page just leaves. */
+const DOOMED = [
+  "removed '/etc/hosts'",
+  "removed '/etc/zshrc'",
+  "removed '/usr/bin/git'",
+  "removed '/usr/bin/node'",
+  "removed directory '/usr/lib/node_modules' (took a while)",
+  "removed '/home/gmb/.zshrc'",
+  "removed '/home/gmb/cv.pdf'",
+  "removed directory '/home/gmb/side-projects/unfinished'",
+  "removed '/var/log/excuses.log'",
+  "removed directory '/opt/kubernetes'",
+  "removed '/srv/portfolio/index.html'",
+  "removed directory '/System/Library'",
+  "removed '/bin/zsh'",
+  "removed '/bin/rm'",
+];
+const DOOM_MS = 55;
+
 export function Hero({ lang, name, role, email, coordinates, revision, hero, terminal }: Props) {
   const router = useRouter();
   const reduce = useReducedMotion();
@@ -56,6 +88,7 @@ export function Hero({ lang, name, role, email, coordinates, revision, hero, ter
   const [cleared, setCleared] = useState(false);
   const [lines, setLines] = useState<Line[]>([]);
   const [value, setValue] = useState("");
+  const [halted, setHalted] = useState(false);
   const history = useRef<string[]>([]);
   const cursor = useRef(-1);
 
@@ -85,11 +118,39 @@ export function Hero({ lang, name, role, email, coordinates, revision, hero, ter
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 
+  const scrollLog = () => requestAnimationFrame(() => bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight }));
+
+  // The easter egg: rm prints its way through the file system, the screen powers off like a CRT and the tab
+  // closes. Browsers only let scripts close tabs they opened, so otherwise it walks off to a blank page; Back
+  // brings everything back, untouched.
+  const selfDestruct = (echo: Line) => {
+    const doomed = reduce ? [] : DOOMED;
+    setLines((prev) => [...prev, echo].slice(-80));
+    doomed.forEach((text, i) =>
+      setTimeout(() => {
+        setLines((prev) => [...prev, { kind: "out" as const, text }].slice(-80));
+        scrollLog();
+      }, DOOM_MS * (i + 1)),
+    );
+    const end = DOOM_MS * (doomed.length + 1);
+    setTimeout(() => {
+      setLines((prev) => [...prev, ...print(terminal.halt)].slice(-80));
+      scrollLog();
+    }, end);
+    setTimeout(() => setHalted(true), end + 600);
+    setTimeout(() => {
+      window.close();
+      window.location.assign("about:blank");
+    }, end + (reduce ? 900 : 1600));
+  };
+
   const run = (raw: string) => {
     const input = raw.trim();
     const [cmd, ...args] = input.split(/\s+/);
     const echo: Line = { kind: "in", text: input };
     let out: Line[] = [];
+
+    if (RM_ROOT.test(input)) return selfDestruct(echo);
 
     switch (cmd?.toLowerCase()) {
       case "":
@@ -101,11 +162,29 @@ export function Hero({ lang, name, role, email, coordinates, revision, hero, ter
       case "whoami":
         out = print(terminal.whoami);
         break;
-      case "ls":
-        out = print(terminal.ls);
+      case "cat":
+        // The files `ls` lists and the intro reads.
+        if (args[0] === "about.txt") out = print(terminal.whoami);
+        else if (args[0] === "role.txt") out = print(hero.role);
+        else out = print(terminal.ls);
         break;
+      case "uptime":
+        out = print(hero.uptime);
+        break;
+      case "ls":
+      case "tree": {
+        // `ls ~/side-projects`, like the command above each section, goes to that section.
+        const dir = args.find((a) => !a.startsWith("-"))?.replace(/^(~\/|\.\/|\/)/, "").replace(/\/$/, "");
+        const id = dir ? DIRS[dir] : undefined;
+        if (id) {
+          out = print(fmt(terminal.jumping, { target: `#${id}` }));
+          scrollTo(id);
+        } else out = print(terminal.ls);
+        break;
+      }
       case "work":
       case "experience":
+      case "git":
         out = print(fmt(terminal.jumping, { target: "#experience" }));
         scrollTo("experience");
         break;
@@ -114,11 +193,16 @@ export function Hero({ lang, name, role, email, coordinates, revision, hero, ter
         out = print(fmt(terminal.jumping, { target: "#systems" }));
         scrollTo("systems");
         break;
+      case "side":
+        out = print(fmt(terminal.jumping, { target: "#side" }));
+        scrollTo("side");
+        break;
       case "stack":
         out = print(fmt(terminal.jumping, { target: "#stack" }));
         scrollTo("stack");
         break;
       case "contact":
+      case "ping":
         out = print(fmt(terminal.contact, { email }));
         break;
       case "blog":
@@ -128,6 +212,12 @@ export function Hero({ lang, name, role, email, coordinates, revision, hero, ter
       case "cv":
         out = print(fmt(terminal.opening, { target: "~/cv" }));
         router.push(localePath(lang, "/cv/"));
+        break;
+      case "download":
+      case "wget":
+      case "curl":
+        out = print(terminal.download);
+        router.push(localePath(lang, "/cv/?print"));
         break;
       case "lang": {
         const next = args[0]?.toLowerCase() ?? "";
@@ -151,7 +241,7 @@ export function Hero({ lang, name, role, email, coordinates, revision, hero, ter
     }
 
     setLines((prev) => [...prev, echo, ...out].slice(-80));
-    requestAnimationFrame(() => bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight }));
+    scrollLog();
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -292,6 +382,7 @@ export function Hero({ lang, name, role, email, coordinates, revision, hero, ter
         </a>
       </div>
 
+      {halted && createPortal(<div className={styles.halt} aria-hidden />, document.body)}
       <span className={`${styles.crop} ${styles.cropTL}`} aria-hidden />
       <span className={`${styles.crop} ${styles.cropTR}`} aria-hidden />
       <span className={`${styles.crop} ${styles.cropBL}`} aria-hidden />

@@ -409,6 +409,11 @@
 }
 
 @media print {
+  /* the root's dark color-scheme makes Chrome paint the page margins #121212 when it prints
+     backgrounds, so on paper the root is light (`:root`, to outrank the one in globals.css) */
+  :global(:root) {
+    color-scheme: light;
+  }
   :global(body) {
     background: #fff !important;
   }

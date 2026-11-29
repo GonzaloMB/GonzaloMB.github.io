@@ -10,7 +10,7 @@ const es: Dictionary = {
     blogTitle: "Notas de ingeniería",
     blogDescription: "Notas técnicas dibujadas como planos: SAP CAP, UI5, NATS, gRPC, Kubernetes y más.",
     cvTitle: "CV",
-    cvDescription: "Currículum de Gonzalo Meana Balseiro, listo para imprimir o guardar como PDF.",
+    cvDescription: "Currículum de Gonzalo Meana Balseiro, también en PDF para descargar.",
   },
   nav: {
     skip: "Saltar al contenido",
@@ -60,7 +60,7 @@ const es: Dictionary = {
     matrixOn: "lluvia: on",
     matrixOff: "lluvia: off",
     langUsage: "uso: lang en | es | ko",
-    download: "descargando cv.pdf … elige “Guardar como PDF” en el diálogo de impresión",
+    download: "descargando cv.pdf …",
     halt: "zsh: conexión con gonzalomb.github.io cerrada.",
   },
   sections: {
@@ -164,8 +164,7 @@ const es: Dictionary = {
   },
   cv: {
     title: "Currículum",
-    print: "Imprimir / guardar como PDF",
-    hint: "En el diálogo de impresión elige «Guardar como PDF». A4, márgenes por defecto.",
+    download: "Descargar PDF",
     profile: "perfil",
     highlights: "logros clave",
     press: "prensa y publicaciones",

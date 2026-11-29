@@ -8,7 +8,7 @@ const en = {
     blogTitle: "Engineering notes",
     blogDescription: "Technical notes drawn like blueprints: SAP CAP, UI5, NATS, gRPC, Kubernetes and more.",
     cvTitle: "CV",
-    cvDescription: "Curriculum vitae of Gonzalo Meana Balseiro, ready to print or save as PDF.",
+    cvDescription: "Curriculum vitae of Gonzalo Meana Balseiro, also as a PDF download.",
   },
   nav: {
     skip: "Skip to content",
@@ -58,7 +58,7 @@ const en = {
     matrixOn: "rain: on",
     matrixOff: "rain: off",
     langUsage: "usage: lang en | es | ko",
-    download: "downloading cv.pdf … pick “Save as PDF” in the print dialog",
+    download: "downloading cv.pdf …",
     halt: "zsh: connection to gonzalomb.github.io closed.",
   },
   sections: {
@@ -162,8 +162,7 @@ const en = {
   },
   cv: {
     title: "Curriculum vitae",
-    print: "Print / save as PDF",
-    hint: "In the print dialog choose “Save as PDF”. A4, margins: default.",
+    download: "Download PDF",
     profile: "profile",
     highlights: "key achievements",
     press: "press & publications",

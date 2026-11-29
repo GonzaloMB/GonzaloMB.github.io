@@ -10,7 +10,7 @@ const ko: Dictionary = {
     blogTitle: "엔지니어링 노트",
     blogDescription: "설계 도면처럼 그린 기술 노트: SAP CAP, UI5, NATS, gRPC, Kubernetes 등.",
     cvTitle: "이력서",
-    cvDescription: "곤살로 메아나 발세이로의 이력서. 인쇄하거나 PDF로 저장할 수 있습니다.",
+    cvDescription: "곤살로 메아나 발세이로의 이력서. PDF로도 내려받을 수 있습니다.",
   },
   nav: {
     skip: "본문으로 건너뛰기",
@@ -44,7 +44,7 @@ const ko: Dictionary = {
       "  stack       기술 스택과 자격증",
       "  blog        엔지니어링 노트 열기",
       "  cv          인쇄용 이력서 열기",
-      "  download    이력서를 PDF로 저장",
+      "  download    이력서 PDF 다운로드",
       "  contact     연락 방법",
       "  lang <xx>   언어 변경 (en · es · ko)",
       "  matrix      비 효과 켜기/끄기",
@@ -60,7 +60,7 @@ const ko: Dictionary = {
     matrixOn: "비: 켜짐",
     matrixOff: "비: 꺼짐",
     langUsage: "사용법: lang en | es | ko",
-    download: "cv.pdf 다운로드 중 … 인쇄 창에서 “PDF로 저장”을 선택하세요",
+    download: "cv.pdf 다운로드 중 …",
     halt: "zsh: gonzalomb.github.io 연결이 종료되었습니다.",
   },
   sections: {
@@ -164,8 +164,7 @@ const ko: Dictionary = {
   },
   cv: {
     title: "이력서",
-    print: "인쇄 / PDF로 저장",
-    hint: "인쇄 창에서 “PDF로 저장”을 선택하세요. A4, 여백은 기본값.",
+    download: "PDF 다운로드",
     profile: "프로필",
     highlights: "주요 성과",
     press: "언론 · 논문",

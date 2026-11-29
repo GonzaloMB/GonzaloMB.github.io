@@ -11,7 +11,7 @@ Next.js (App Router, static export) · React · TypeScript · Motion · unified/
 nvm use          # Node 24
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # static site in out/, plus redirects for the old Jekyll URLs
+npm run build    # static site in out/, redirects for the old Jekyll URLs and the CV PDFs
 npm start        # serve out/ locally
 npm run typecheck
 ```
@@ -77,7 +77,7 @@ A ```` ```diagram ```` fence still works for plain ASCII art.
 
 ## CV
 
-`/en/cv/`, `/es/cv/` and `/ko/cv/` render the same data as the portfolio on an A4 sheet. Press **Print / save as PDF** and pick “Save as PDF”. The file is named `Gonzalo_Meana_Balseiro_CV_<LANG>`.
+`/en/cv/`, `/es/cv/` and `/ko/cv/` render the same data as the portfolio on an A4 sheet. **Download PDF** serves `Gonzalo_Meana_Balseiro_CV_<LANG>.pdf`, which `scripts/cv-pdf.mjs` prints after `next build` with headless Chrome, or Firefox (Zen works) when there is no Chrome. Set `CHROME_PATH` or `FIREFOX_PATH` to pick one. In CI the build fails without a browser or when a CV runs past two pages; locally it warns. The PDFs are also copied to `public/` so `npm run dev` serves the last build's.
 
 ## Deploy
 

@@ -15,6 +15,11 @@ export function localePath(lang: Locale, path = "/"): string {
   return `/${lang}${clean}`;
 }
 
+/** The CV as a PDF. scripts/cv-pdf.mjs prints it after the build to wherever the CV page's download link points. */
+export function cvPdfPath(lang: Locale): string {
+  return localePath(lang, `/cv/Gonzalo_Meana_Balseiro_CV_${lang.toUpperCase()}.pdf`);
+}
+
 /** Canonical + hreflang alternates for a path that exists in every language. */
 export function alternates(lang: Locale, path = "/"): Metadata["alternates"] {
   return {

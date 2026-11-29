@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PrintButton } from "@/components/cv/PrintButton";
 import { SocialIcons } from "@/components/cv/SocialIcons";
 import styles from "@/components/cv/Cv.module.css";
 import {
@@ -20,7 +19,7 @@ import {
 import { formatDate, isLocale, localeLabels, locales, pick } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getAllPosts } from "@/lib/posts";
-import { SITE_URL, alternates, localePath } from "@/lib/site";
+import { SITE_URL, alternates, cvPdfPath, localePath } from "@/lib/site";
 
 /** Posts the CV links to, newest first: one each of product, AI tooling, cloud and SAP. */
 const CV_POSTS = ["hostforgames-game-server-hosting", "claude-multi-pro-max", "k8s-aks-debugging", "clean-code-cap"];
@@ -67,14 +66,9 @@ export default async function CvPage({ params }: { params: Promise<{ lang: strin
             </Link>
           ))}
         </div>
-        <div className={styles.printWrap}>
-          <PrintButton
-            label={t.print}
-            fileName={`Gonzalo_Meana_Balseiro_CV_${lang.toUpperCase()}`}
-            className={styles.print}
-          />
-          <p className={styles.hint}>{t.hint}</p>
-        </div>
+        <a href={cvPdfPath(lang)} download className={`${styles.download} pressable`}>
+          <span aria-hidden>↓</span> {t.download}
+        </a>
       </div>
 
       <article className={styles.sheet} aria-label={t.title}>
@@ -110,28 +104,39 @@ export default async function CvPage({ params }: { params: Promise<{ lang: strin
           </ul>
         </section>
 
-        <section className={styles.block}>
+        <section className={`${styles.block} ${styles.breakable}`}>
           <h2 className={styles.label}>{t.experience}</h2>
-          <div className={styles.roles}>
-            {experience.map((r) => (
-              <div key={r.id} className={styles.roleItem}>
-                <div className={styles.roleHead}>
-                  <h3 className={styles.roleTitle}>
-                    {pick(r.title, lang)} <span className={styles.at}>—</span> {r.company}, {pick(r.city, lang)}
-                  </h3>
-                  <span className={styles.dates}>
-                    {month(r.start)} – {month(r.end)}
-                  </span>
+          <div>
+            {experience.map((r) => {
+              const [first, ...rest] = r.projects.map((p) => (
+                <li key={p.name}>
+                  <strong>{p.name}.</strong> {pick(p.text, lang)}
+                </li>
+              ));
+              return (
+                <div key={r.id} className={styles.roleItem}>
+                  {/* heading + first bullet never split: Firefox ignores break-after: avoid */}
+                  <div className={styles.roleLead}>
+                    <div className={styles.roleHead}>
+                      <h3 className={styles.roleTitle}>
+                        {pick(r.title, lang)} <span className={styles.at}>—</span> {r.company}, {pick(r.city, lang)}
+                      </h3>
+                      <span className={styles.dates}>
+                        {month(r.start)} – {month(r.end)}
+                      </span>
+                    </div>
+                    <ul role="list" className={styles.projects}>
+                      {first}
+                    </ul>
+                  </div>
+                  {rest.length > 0 && (
+                    <ul role="list" className={styles.projects}>
+                      {rest}
+                    </ul>
+                  )}
                 </div>
-                <ul role="list" className={styles.projects}>
-                  {r.projects.map((p) => (
-                    <li key={p.name}>
-                      <strong>{p.name}.</strong> {pick(p.text, lang)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

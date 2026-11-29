@@ -49,18 +49,12 @@
   .lang:not([aria-current="true"]):hover {
     color: #fff;
   }
-  .print:hover {
+  .download:hover {
     background: #fff;
   }
 }
 
-.printWrap {
-  display: grid;
-  justify-items: end;
-  gap: 6px;
-}
-
-.print {
+.download {
   display: inline-flex;
   gap: 8px;
   align-items: center;
@@ -69,16 +63,10 @@
   color: #121416;
   font-size: 13px;
   font-weight: 500;
+  text-decoration: none;
   transition:
     transform 160ms var(--ease-out),
     background-color 160ms ease;
-}
-
-.hint {
-  max-width: 44ch;
-  text-align: right;
-  font-size: 11px;
-  color: #747c84;
 }
 
 /* ── sheet ── */
@@ -223,10 +211,13 @@
   color: var(--muted);
 }
 
+/* label column and gutter, shared by the screen grid and the print layout */
 .block {
+  --label-w: 30mm;
+  --label-gap: 16px;
   display: grid;
-  grid-template-columns: 30mm minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: var(--label-w) minmax(0, 1fr);
+  gap: var(--label-gap);
   padding-block: 12px;
   border-bottom: 1px solid var(--rule);
 }
@@ -245,9 +236,8 @@
   text-wrap: pretty;
 }
 
-.roles {
-  display: grid;
-  gap: 12px;
+.roleItem + .roleItem {
+  margin-top: 12px;
 }
 
 .roleHead {
@@ -276,26 +266,30 @@
 }
 
 .projects {
-  display: grid;
-  gap: 3px;
   margin-top: 5px;
   font-size: 12px;
   color: #2a2f34;
 }
 
+/* a hanging dash kept in the flow: absolutely positioned bullets paint last and scramble the PDF's text order */
 .projects li {
-  position: relative;
   padding-left: 12px;
+  text-indent: -12px;
   break-inside: avoid;
+}
+
+.projects li + li,
+.roleLead + .projects {
+  margin-top: 3px;
 }
 
 .projects li::before {
   content: "";
-  position: absolute;
-  left: 0;
-  top: 0.72em;
+  display: inline-block;
   width: 5px;
   height: 1px;
+  margin-right: 7px;
+  vertical-align: middle;
   background: var(--ink);
 }
 
@@ -339,12 +333,8 @@
   grid-template-columns: 1fr 1fr;
 }
 
-.twoUp .block {
-  grid-template-columns: 30mm minmax(0, 1fr);
-}
-
 .twoUp .block + .block {
-  grid-template-columns: 22mm minmax(0, 1fr);
+  --label-w: 22mm;
   padding-left: 16px;
 }
 
@@ -383,12 +373,6 @@
   }
   .toolbar {
     padding-inline: 16px;
-  }
-  .printWrap {
-    justify-items: start;
-  }
-  .hint {
-    text-align: left;
   }
   .sheet {
     min-height: 0;
@@ -454,18 +438,32 @@
     font-size: 9pt;
   }
   /* a role may span pages, but never splits a bullet or leaves its heading behind */
-  .roleHead {
-    break-after: avoid;
+  .roleLead {
+    break-inside: avoid;
   }
   .projects li {
     break-inside: avoid;
   }
+  /* Firefox cannot split a grid or flex row across pages, so on paper a block is plain flow: the
+     content is padded right of the label column and the label is a zero-height line drawn in that
+     padding. Unlike a float it paints before its content, so the PDF's text keeps the reading order.
+     Short blocks stay whole; the experience log may continue on the next page. */
   .block {
+    display: block;
     padding-block: 8px;
+    padding-left: calc(var(--label-w) + var(--label-gap));
+    break-inside: avoid;
+  }
+  .twoUp .block + .block {
+    padding-left: calc(16px + var(--label-w) + var(--label-gap));
+  }
+  .breakable {
     break-inside: auto;
   }
   .label {
-    break-after: avoid;
+    width: var(--label-w);
+    height: 0;
+    margin-left: calc(-1 * (var(--label-w) + var(--label-gap)));
   }
   .foot {
     display: none;

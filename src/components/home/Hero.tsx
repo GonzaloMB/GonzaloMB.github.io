@@ -6,7 +6,7 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
 import { createPortal } from "react-dom";
 import { fmt, isLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { localePath } from "@/lib/site";
+import { cvPdfPath, localePath } from "@/lib/site";
 import { MatrixRain } from "../motion/MatrixRain";
 import styles from "./Hero.module.css";
 
@@ -215,10 +215,14 @@ export function Hero({ lang, name, role, email, coordinates, revision, hero, ter
         break;
       case "download":
       case "wget":
-      case "curl":
+      case "curl": {
         out = print(terminal.download);
-        router.push(localePath(lang, "/cv/?print"));
+        const a = document.createElement("a");
+        a.href = cvPdfPath(lang);
+        a.download = "";
+        a.click();
         break;
+      }
       case "lang": {
         const next = args[0]?.toLowerCase() ?? "";
         if (isLocale(next)) router.push(localePath(next, "/"));

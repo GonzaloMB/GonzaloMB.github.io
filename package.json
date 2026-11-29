@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/postbuild.mjs",
+    "build": "next build && node scripts/postbuild.mjs && node scripts/cv-pdf.mjs",
+    "cv:pdf": "node scripts/cv-pdf.mjs",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "dependencies": {
     "@shikijs/rehype": "^4.6.0",
@@ -34,6 +35,7 @@
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "puppeteer-core": "^25.19.0",
     "typescript": "^6.0.3"
   }
 }

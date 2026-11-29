@@ -1,6 +1,6 @@
 ---
 title: "claude-multi | El plan entre Pro y Max"
-summary: "Pro se acaba a mitad de refactor y Max cuesta cinco veces más. Cómo dos cuentas Pro funcionan como una sola sesión de Claude Code: cuentas como carpetas, un bucle lanzador y un cambio que conserva el contexto."
+summary: "Pro se acaba a mitad de refactor y Max cuesta cinco veces más. Cómo dos o más cuentas Pro funcionan como una sola sesión de Claude Code: cuentas como carpetas, un bucle lanzador y un cambio que conserva el contexto."
 ---
 
 Las 7 de la tarde. Estoy en mitad de un refactor, los tests por fin en verde, Claude a tope, y de repente: *You've hit your 5-hour limit · resets 11pm.*
@@ -26,6 +26,7 @@ Claude Code guarda todo en una carpeta de configuración, y `CLAUDE_CONFIG_DIR` 
 ```bash
 account add b   # crea ~/.claude-b y comparte todo menos el login
 claude-b        # inicia sesión una vez con la segunda cuenta
+account add c   # y c, d… igual
 ```
 
 Como las sesiones se comparten, `claude --resume <id>` encuentra la misma conversación desde cualquier cuenta. Ese detalle es el que hace posible todo lo demás.

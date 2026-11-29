@@ -1,6 +1,6 @@
 ---
 title: "claude-multi | Pro와 Max 사이의 요금제"
-summary: "리팩터링 도중 Pro 한도가 끝나고, Max는 다섯 배 가격입니다. Pro 계정 두 개를 하나의 Claude Code 세션처럼 쓰는 방법: 폴더로 나눈 계정, 런처 루프, 컨텍스트를 유지하는 전환."
+summary: "리팩터링 도중 Pro 한도가 끝나고, Max는 다섯 배 가격입니다. Pro 계정 두 개 이상을 하나의 Claude Code 세션처럼 쓰는 방법: 폴더로 나눈 계정, 런처 루프, 컨텍스트를 유지하는 전환."
 ---
 
 저녁 7시. 리팩터링에 푹 빠져 있고, 테스트는 드디어 초록불, Claude는 절정인데 갑자기: *You've hit your 5-hour limit · resets 11pm.*
@@ -26,6 +26,7 @@ Claude Code는 모든 것을 설정 폴더에 저장하고, `CLAUDE_CONFIG_DIR`�
 ```bash
 account add b   # ~/.claude-b 생성, 로그인 빼고 전부 공유
 claude-b        # 두 번째 계정으로 한 번 로그인
+account add c   # c, d…도 같은 방식
 ```
 
 세션을 공유하기 때문에 `claude --resume <id>`는 어느 계정에서든 같은 대화를 찾습니다. 이 한 가지가 나머지를 모두 가능하게 합니다.

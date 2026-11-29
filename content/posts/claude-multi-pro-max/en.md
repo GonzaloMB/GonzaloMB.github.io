@@ -3,7 +3,7 @@ title: "claude-multi | The Plan Between Pro and Max"
 date: 2026-11-28
 author: GonzaloMB
 tags: ["claude-code", "ai", "zsh", "developer-tools"]
-summary: "Pro runs out mid-refactor and Max costs five times as much. How two Pro accounts work as one Claude Code session: accounts as folders, a launcher loop and a switch that keeps your context."
+summary: "Pro runs out mid-refactor and Max costs five times as much. How two or more Pro accounts work as one Claude Code session: accounts as folders, a launcher loop and a switch that keeps your context."
 ---
 
 7 p.m. I'm deep in a refactor, the tests are finally green, Claude is on fire, and then: *You've hit your 5-hour limit · resets 11pm.*
@@ -29,6 +29,7 @@ Claude Code keeps everything in a config folder, and `CLAUDE_CONFIG_DIR` points 
 ```bash
 account add b   # creates ~/.claude-b, sharing everything but the login
 claude-b        # log in once with the second account
+account add c   # and c, d… the same way
 ```
 
 Because sessions are shared, `claude --resume <id>` finds the same conversation from either account. That one fact makes everything else possible.

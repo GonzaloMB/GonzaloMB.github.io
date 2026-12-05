@@ -9,9 +9,7 @@ import styles from "./Home.module.css";
 export type SideItem = {
   id: string;
   name: string;
-  /** Short status column of the listing: running for customers, open source, or an SAP example. */
   tag: "live" | "oss" | "sap";
-  /** Right-hand column of the listing. */
   meta: string;
   kind: string;
   text: string;
@@ -24,7 +22,6 @@ type Props = { items: SideItem[]; figureLabel: string };
 
 const noop = () => () => {};
 
-/** False on the server and during hydration, true once React runs in the browser. */
 function useHydrated() {
   return useSyncExternalStore(
     noop,
@@ -33,7 +30,6 @@ function useHydrated() {
   );
 }
 
-/** Side projects as an `ls -l`: the row under the pointer fills the details and redraws the figure. */
 export function SideList({ items, figureLabel }: Props) {
   const [picked, setPicked] = useState(items[0].id);
   const [hover, setHover] = useState<string | null>(null);

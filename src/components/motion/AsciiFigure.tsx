@@ -1,21 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Figure } from "@/content/profile";
 
 const W = 80;
 const H = 40;
-/** Luminance ramp, darkest first (the same one torus.c uses). */
 const RAMP = ".,-~:;=!*#$@";
-/** A character cell is this many times taller than it is wide (1.12em line, ~0.6em glyph). */
 const CELL = 1.12 / 0.6;
 const TAU = Math.PI * 2;
-/** Camera distance in scene units: enough perspective to read depth, not enough to distort. */
 const DIST = 14;
-/** Night sides keep a little light, so the outline never disappears. */
 const AMBIENT = 0.12;
 
-/** The caption under each drawing, in the voice of the torus's "torus.c · R=2 r=1". */
 export const FIGURE_CAPTION: Record<Figure, string> = {
   planet: "planet.c · rings 1.25r–2.15r",
   chain: "chain.c · a, b, c… one session",
@@ -28,10 +23,7 @@ export const FIGURE_CAPTION: Record<Figure, string> = {
 
 type Vec = [number, number, number];
 type Fn = (v: Vec) => Vec;
-/** Puts one point, already in camera space (x right, y up, z away from the viewer), with a brightness
- * (0–1) or a fixed character. Glass only fills cells that nothing solid covers. */
 type Dot = (p: Vec, b: number | string, glass?: boolean) => void;
-/** Draws one figure at time `t`; `q` scales the sampling (lower when only measuring). */
 type Draw = (dot: Dot, t: number, q: number) => void;
 
 const unit = (v: Vec): Vec => {
@@ -39,7 +31,6 @@ const unit = (v: Vec): Vec => {
   return [v[0] / l, v[1] / l, v[2] / l];
 };
 
-/** From the top left, slightly in front, like the light on the torus. */
 const LIGHT = unit([-0.55, 0.55, -0.63]);
 
 const glyph = (v: number) => RAMP[Math.max(0, Math.min(RAMP.length - 1, Math.floor(v * RAMP.length)))];
@@ -62,13 +53,11 @@ const rotZ = (a: number): Fn => {
 const move =
   (d: Vec): Fn =>
   (v) => [v[0] + d[0], v[1] + d[1], v[2] + d[2]];
-/** Applies the steps left to right. */
 const chain =
   (...fs: Fn[]): Fn =>
   (v) =>
     fs.reduce((w, f) => f(w), v);
 
-/** Lambert light on a normal turned toward the viewer, so open surfaces light on both sides. */
 const lit = (n: Vec) => {
   const l = Math.hypot(n[0], n[1], n[2]);
   if (!l) return AMBIENT;
@@ -78,8 +67,6 @@ const lit = (n: Vec) => {
 
 const n = (k: number, q: number) => Math.max(4, Math.round(k * q));
 
-/** A parametric surface over [0,1]², sampled on a grid; normals come from the neighbouring samples, so any
- * shape works. `shade` darkens a region, or skips it when negative. */
 function patch(
   dot: Dot,
   f: (u: number, v: number) => Vec,
@@ -107,19 +94,16 @@ function patch(
   }
 }
 
-/** A point on an ellipsoid from latitude/longitude in [0,1]. */
 const ellipsoid = (rx: number, ry: number, rz: number, u: number, v: number): Vec => {
   const lat = (u - 0.5) * Math.PI;
   const lon = v * TAU;
   return [rx * Math.cos(lat) * Math.cos(lon), ry * Math.sin(lat), rz * Math.cos(lat) * Math.sin(lon)];
 };
 
-/** Shortest signed angle from b to a. */
 const turn = (a: number, b: number) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
 let lorenzPath: Float32Array | undefined;
 
-/** 3,200 steps of the Lorenz system, scaled to about ±2 around the origin, computed once. */
 function attractor(): Float32Array {
   if (lorenzPath) return lorenzPath;
   const N = 3200;
@@ -140,8 +124,6 @@ function attractor(): Float32Array {
   return (lorenzPath = out);
 }
 
-/** A tube along a path that bends in the vertical plane of `d`: out, a quarter turn up, then up, with a
- * rounded tip. Used for the cactus's arms. */
 function arm(dot: Dot, T: Fn, at: Vec, d: Vec, r: number, q: number) {
   const L1 = 0.5;
   const R = 0.3;
@@ -149,7 +131,6 @@ function arm(dot: Dot, T: Fn, at: Vec, d: Vec, r: number, q: number) {
   const L3 = 0.38;
   const L = L1 + arc + L3;
   const side: Vec = [-d[2], 0, d[0]];
-  // centre line and tangent in (out, up) coordinates
   const path = (s: number): [number, number, number, number] => {
     if (s < L1) return [s, 0, 1, 0];
     if (s < L1 + arc) {
@@ -163,7 +144,6 @@ function arm(dot: Dot, T: Fn, at: Vec, d: Vec, r: number, q: number) {
     (u, v) => {
       const th = v * TAU;
       const rib = 1 + 0.07 * Math.cos(th * 6);
-      // the last 15% is the rounded tip
       const tip = u > 0.85 ? ((u - 0.85) / 0.15) * (Math.PI / 2) : 0;
       const [x, y, tx, ty] = path(Math.min(u / 0.85, 1) * L);
       const rr = r * rib * Math.cos(tip);
@@ -181,7 +161,6 @@ function arm(dot: Dot, T: Fn, at: Vec, d: Vec, r: number, q: number) {
 }
 
 const FIGURES: Record<Figure, Draw> = {
-  // A banded giant with Cassini's gap in its rings: HostForGames, the big one.
   planet(dot, t, q) {
     const T = chain(rotZ(0.15), rotX(-0.22));
     const spin = t * 0.35;
@@ -197,7 +176,6 @@ const FIGURES: Record<Figure, Draw> = {
         return (0.84 + 0.16 * Math.sin(lat * 7 + 0.5 * Math.sin(lon * 2))) * storm;
       },
     );
-    // the dim C ring, the bright B ring, Cassini's gap, then the A ring
     patch(
       dot,
       (u, v) => {
@@ -214,7 +192,6 @@ const FIGURES: Record<Figure, Draw> = {
     );
   },
 
-  // Three oval links of a chain, a, b and c, with room for more: claude-multi's accounts.
   chain(dot, t, q) {
     const a = 1;
     const b = 0.6;
@@ -227,12 +204,10 @@ const FIGURES: Record<Figure, Draw> = {
         (u, v) => {
           const s = u * TAU;
           const th = v * TAU;
-          // the oval's outward normal, so the wire keeps an even thickness
           const nn = unit([b * Math.cos(s), a * Math.sin(s), 0]);
           const x = a * Math.cos(s) + r * Math.cos(th) * nn[0] + (k - 1) * gap;
           const w = b * Math.sin(s) + r * Math.cos(th) * nn[1];
           const o = r * Math.sin(th);
-          // links alternate between lying flat and standing up
           return T(k % 2 ? [x, w, o] : [x, o, w]);
         },
         n(300, q),
@@ -241,9 +216,7 @@ const FIGURES: Record<Figure, Draw> = {
     }
   },
 
-  // A ribbed cactus in a pot: gonnawork, the setup that keeps growing.
   plant(dot, t, q) {
-    // it sways rather than spins, so the arms stay in view
     const T = chain(rotY(0.5 * Math.sin(t * 0.35)), rotX(-0.2));
     const ring = (y: number, rho: number, v: number): Vec => [rho * Math.cos(v * TAU), y, rho * Math.sin(v * TAU)];
     patch(dot, (u, v) => T(ring(-1.8 + u * 0.8, 0.5 + u * 0.22, v)), n(24, q), n(150, q), (u) => (u > 0.86 ? 1 : 0.85));
@@ -257,7 +230,6 @@ const FIGURES: Record<Figure, Draw> = {
       n(12, q),
     );
     patch(dot, (u, v) => T(ring(-1.04, u * 0.7, v)), n(12, q), n(90, q), () => 0.3);
-    // the column, eight ribs and a rounded top
     patch(
       dot,
       (u, v) => {
@@ -272,7 +244,6 @@ const FIGURES: Record<Figure, Draw> = {
     arm(dot, T, [0, 0.25, 0], [-1, 0, 0], 0.2, q);
   },
 
-  // A flying saucer with its passenger looking around: z_demo_flight_cds.
   saucer(dot, t, q) {
     const still = chain(move([0, 0.07 * Math.sin(t * 1.6), 0]), rotZ(0.07 * Math.sin(t * 0.9)), rotX(-0.28));
     const T = chain(rotY(t * 0.7), still);
@@ -283,7 +254,6 @@ const FIGURES: Record<Figure, Draw> = {
       n(36, q),
       n(80, q),
       (u, v) => {
-        // two big slanted eyes on the side facing the viewer
         const lat = (u - 0.5) * Math.PI;
         for (const side of [-1, 1]) {
           const dx = turn(v * TAU, -Math.PI / 2 + side * 0.5) * Math.cos(lat);
@@ -311,12 +281,10 @@ const FIGURES: Record<Figure, Draw> = {
       n(300, q),
       n(10, q),
     );
-    // rim lights chasing each other
     for (let k = 0; k < 12; k++) {
       const a = (k / 12) * TAU;
       dot(T([1.84 * Math.cos(a), 0, 1.84 * Math.sin(a)]), (k + Math.floor(t * 5)) % 4 === 0 ? "@" : "o");
     }
-    // the glass dome, then the tractor beam: both only where nothing solid is
     patch(dot, (u, v) => T(move([0, 0.16, 0])(ellipsoid(0.84, 0.84, 0.84, 0.5 + u / 2, v))), n(26, q), n(110, q), () => 0.45, true);
     for (let k = 0; k < 4; k++) {
       const f = (t * 0.4 + k / 4) % 1;
@@ -333,7 +301,6 @@ const FIGURES: Record<Figure, Draw> = {
     }
   },
 
-  // Rings spreading on water, the way a value spreads through a table: SmartTable-App-UI5.
   ripple(dot, t, q) {
     const T = rotX(-0.5);
     patch(
@@ -348,7 +315,6 @@ const FIGURES: Record<Figure, Draw> = {
     );
   },
 
-  // A jellyfish pulsing its way up: Upload-CSV_SAP-CAP.
   jellyfish(dot, t, q) {
     const k = Math.sin(t * 2.2);
     const T = chain(move([0, 0.12 * Math.sin(t * 2.2 - 0.8), 0]), rotY(t * 0.25), rotX(-0.22));
@@ -366,7 +332,6 @@ const FIGURES: Record<Figure, Draw> = {
       n(240, q),
       (_u, v) => 0.78 + 0.22 * Math.abs(Math.cos(v * TAU * 4)) ** 16,
     );
-    // four frilled arms under the bell
     for (let i = 0; i < 4; i++) {
       const ph = (i * Math.PI) / 2 + 0.4;
       patch(
@@ -397,8 +362,6 @@ const FIGURES: Record<Figure, Draw> = {
     }
   },
 
-  // The Lorenz attractor, with a bright point running along it: smartchart_pdf_print_ui5, a chart of chaos.
-  // It sways around the front view, where the two wings show.
   lorenz(dot, t, q) {
     const P = attractor();
     const N = P.length / 3;
@@ -406,7 +369,6 @@ const FIGURES: Record<Figure, Draw> = {
     const at = (i: number): Vec => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]];
     const head = Math.floor(t * 320) % N;
     const tail = 300;
-    // the comet first, so it wins over the trail at the same depth
     for (let d = 0; d < tail; d++) dot(T(at((head - d + N) % N)), 1 - (0.55 * d) / tail);
     for (let i = 0, step = q < 1 ? 4 : 1; i < N; i += step) {
       const c = T(at(i));
@@ -415,11 +377,9 @@ const FIGURES: Record<Figure, Draw> = {
   },
 };
 
-type Fit = { u: number; cx: number; cy: number };
+type Fit = { u: number; cx: number; cy: number; rows: number };
 const fits = new Map<Figure, Fit>();
 
-/** Cells per scene unit and the centre that make a figure fill the frame like the torus, measured once over
- * a few moments of its motion. */
 function fitOf(kind: Figure): Fit {
   const known = fits.get(kind);
   if (known) return known;
@@ -439,12 +399,13 @@ function fitOf(kind: Figure): Fit {
     u: Math.min((W / 2 - 1) / ((x1 - x0) / 2), ((H / 2 - 0.5) * CELL) / ((y1 - y0) / 2)),
     cx: (x0 + x1) / 2,
     cy: (y0 + y1) / 2,
+    rows: 0,
   };
+  fit.rows = Math.min(H, Math.ceil(((y1 - y0) * fit.u) / CELL) + 2);
   fits.set(kind, fit);
   return fit;
 }
 
-/** One frame of a figure. `grow` (0–1) scales it in when the figure changes. */
 function frame(kind: Figure, t: number, grow: number): string {
   const out = new Array<string>(W * H).fill(" ");
   const zb = new Float64Array(W * H).fill(Infinity);
@@ -469,10 +430,8 @@ function frame(kind: Figure, t: number, grow: number): string {
 
 type Props = { kind: Figure; className?: string; label: string };
 
-/** The side project under the pointer, drawn like the torus: it moves slowly and grows in on every change. */
 export function AsciiFigure({ kind, className, label }: Props) {
   const ref = useRef<HTMLPreElement>(null);
-  // The first frame is rendered on the server; after that the effect owns the text.
   const [first] = useState(() => frame(kind, 0, 1));
   const live = useRef({ kind, draw: () => {} });
 
@@ -531,7 +490,7 @@ export function AsciiFigure({ kind, className, label }: Props) {
   }, []);
 
   return (
-    <pre ref={ref} className={className} role="img" aria-label={label}>
+    <pre ref={ref} className={className} style={{ "--art-rows": fitOf(kind).rows } as CSSProperties} role="img" aria-label={label}>
       {first}
     </pre>
   );

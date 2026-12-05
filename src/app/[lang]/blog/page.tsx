@@ -49,9 +49,6 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: str
               {dict.blog.notes.map((n) => (
                 <li key={n}>{n}</li>
               ))}
-              <li>
-                <a href={`/${lang}/feed.xml`}>{dict.blog.rss} ↗</a>
-              </li>
             </ol>
           </aside>
         </div>

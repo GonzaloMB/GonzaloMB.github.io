@@ -129,7 +129,6 @@ const en = {
       "Most of it comes from real projects: cloud architecture, microservices, SAP and AI.",
       "Available in English, Spanish and Korean.",
     ],
-    rss: "Follow along via RSS",
     search: "filter by title, tag or date",
     count: "{n} drawings",
     noResults: "No drawing matches “{q}”.",

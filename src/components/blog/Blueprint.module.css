@@ -1,5 +1,3 @@
-/* ───────────── paper + frame ───────────── */
-
 .paper {
   min-height: 100dvh;
   margin-top: calc(-1 * var(--header-h));
@@ -72,8 +70,6 @@
   border-top: 1px solid var(--bp-line);
 }
 
-/* ───────────── register (blog index) ───────────── */
-
 .indexHead {
   margin-bottom: clamp(32px, 5vw, 56px);
 }
@@ -96,7 +92,6 @@
   letter-spacing: -0.035em;
 }
 
-/* register intro: a short letter beside the sheet's general notes */
 .introGrid {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -172,13 +167,6 @@
 .notesList li::before {
   content: counter(note) ".";
   color: var(--bp-cyan);
-}
-
-.notesList a {
-  color: var(--bp-cyan);
-  text-decoration: underline;
-  text-decoration-color: var(--bp-line);
-  text-underline-offset: 3px;
 }
 
 @media (max-width: 860px) {
@@ -333,8 +321,6 @@ a.row::before {
   color: var(--bp-dim);
 }
 
-/* ───────────── article ───────────── */
-
 .ruler {
   position: fixed;
   top: var(--header-h);
@@ -444,8 +430,6 @@ a.row::before {
   scrollbar-width: none;
 }
 
-/* title block */
-
 .titleBlock {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -497,8 +481,6 @@ a.row::before {
   font-weight: 500;
   color: #fff !important;
 }
-
-/* sheet index */
 
 .index ol {
   display: grid;
@@ -562,8 +544,6 @@ a.row::before {
   opacity: 0.8;
 }
 
-/* end of drawing */
-
 .articleEnd {
   margin-top: clamp(56px, 8vw, 96px);
 }
@@ -621,8 +601,6 @@ a.row::before {
     border-color: var(--bp-line-strong);
   }
 }
-
-/* ───────────── responsive ───────────── */
 
 @media (max-width: 1040px) {
   .articleGrid {

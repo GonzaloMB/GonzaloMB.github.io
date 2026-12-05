@@ -131,7 +131,6 @@ const es: Dictionary = {
       "Casi todo sale de proyectos reales: arquitectura cloud, microservicios, SAP e IA.",
       "Disponible en inglés, español y coreano.",
     ],
-    rss: "Síguelo por RSS",
     search: "filtra por título, etiqueta o fecha",
     count: "{n} planos",
     noResults: "Ningún plano coincide con «{q}».",

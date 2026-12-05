@@ -481,7 +481,7 @@
     justify-self: center;
     font-size: min(100cqi / 50, (100cqh - 24px) / (var(--art-rows) * 1.12));
   }
-  .sideFigure > span {
+  .sideFigure .torusCaption {
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;

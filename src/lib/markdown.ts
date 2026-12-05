@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import rehypeShiki from "@shikijs/rehype";
 import type { Element, ElementContent, Root as HastRoot } from "hast";
 import { toString } from "hast-util-to-string";
@@ -17,13 +19,14 @@ export type TocEntry = { id: string; text: string; depth: 2 | 3; number: string 
 
 const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/**
- * ```blueprint title="Request path"
- * node api 0,0 "API"   (DSL in src/lib/blueprint.ts)
- * ```
- * becomes a numbered SVG architecture drawing; ```diagram keeps plain ASCII art.
- * Both render as figures instead of code blocks.
- */
+function localPngSize(src: string): { width: number; height: number } | undefined {
+  if (!src.startsWith("/") || !src.endsWith(".png")) return undefined;
+  const file = path.join(process.cwd(), "public", src);
+  if (!fs.existsSync(file)) return undefined;
+  const header = fs.readFileSync(file).subarray(16, 24);
+  return { width: header.readUInt32BE(0), height: header.readUInt32BE(4) };
+}
+
 function remarkDiagrams(figureLabel: string) {
   return (tree: MdastRoot) => {
     let n = 0;
@@ -46,7 +49,6 @@ function remarkDiagrams(figureLabel: string) {
         { type: "element", tagName: "span", properties: { className: ["bp-figure__no"] }, children: [{ type: "text", value: `${figureLabel} ${n}` }] },
       ];
       if (title) caption.push({ type: "text", value: title });
-      // The default `code` handler wraps its output in <pre>; as a paragraph the figure replaces the node cleanly.
       (node as unknown as { type: string; children: unknown[] }).type = "paragraph";
       (node as unknown as { children: unknown[] }).children = [];
       node.data = {
@@ -73,7 +75,6 @@ function remarkDiagrams(figureLabel: string) {
   };
 }
 
-/** The article title is the page's only h1, so headings inside the body shift down one level when needed. */
 function rehypeDemoteHeadings() {
   return (tree: HastRoot) => {
     let hasH1 = false;
@@ -90,11 +91,6 @@ function rehypeDemoteHeadings() {
 
 const EXPLICIT_NUMBER = /^(\d+)[.)]\s+/;
 
-/**
- * Collects h2/h3 for the sheet index and numbers them like drawing sections: 1.0, 1.1, 2.0…
- * When a post already numbers its headings ("## 3. Work with namespaces") that number wins and the
- * prefix is removed; unnumbered headings before it become 0.0 and the ones after it continue the count.
- */
 function rehypeToc(toc: TocEntry[]) {
   return (tree: HastRoot) => {
     const h2s: Element[] = [];
@@ -130,7 +126,6 @@ function rehypeToc(toc: TocEntry[]) {
   };
 }
 
-/** Opens external links in a new tab and wraps tables so wide ones scroll instead of breaking the sheet. */
 function rehypeDecorate() {
   return (tree: HastRoot) => {
     visit(tree, "element", (node: Element, index, parent) => {
@@ -140,6 +135,9 @@ function rehypeDecorate() {
           node.properties = { ...node.properties, target: "_blank", rel: ["noreferrer"] };
         }
       }
+      if (node.tagName === "img") {
+        node.properties = { ...node.properties, ...localPngSize(String(node.properties?.src ?? "")), loading: "lazy", decoding: "async" };
+      }
       if (node.tagName === "table" && parent && typeof index === "number") {
         parent.children[index] = { type: "element", tagName: "div", properties: { className: ["bp-table"] }, children: [node] };
         return [SKIP, index + 1];
@@ -148,12 +146,10 @@ function rehypeDecorate() {
   };
 }
 
-/** Puts every highlighted block inside a "spec" panel: a bar with the language and a copy button. */
 function rehypeSpecPanels(copyLabel: string) {
   return (tree: HastRoot) => {
     visit(tree, "element", (node: Element, index, parent) => {
       if (node.tagName !== "pre" || !parent || typeof index !== "number") return;
-      // Shiki emits `class` as a plain string rather than hast's usual className array.
       const classes = String(node.properties?.class ?? node.properties?.className ?? "").split(/[\s,]+/);
       if (!classes.includes("shiki")) return;
       const lang = String(node.properties?.dataLang ?? "txt");
@@ -217,13 +213,11 @@ export async function renderMarkdown(source: string, opts: { figureLabel: string
   return { html: String(file), toc };
 }
 
-/** Short prose (bold, italics, links) without the drawing pipeline. */
 export async function renderProse(source: string) {
   const file = await unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeStringify).process(source);
   return String(file);
 }
 
-/** Plain-text excerpt for cards and meta descriptions when a post has no explicit summary. */
 export function excerpt(markdown: string, max = 180): string {
   const text = markdown
     .replace(/```[\s\S]*?```/g, " ")

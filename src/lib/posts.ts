@@ -5,10 +5,6 @@ import { defaultLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { excerpt, renderMarkdown, renderProse, type TocEntry } from "./markdown";
 
-/**
- * content/posts/<slug>/en.md is the original and owns date and tags.
- * es.md / ko.md are optional translations; a missing one falls back to English with a notice.
- */
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
 export type PostMeta = {
@@ -19,9 +15,10 @@ export type PostMeta = {
   tags: string[];
   summary: string;
   readingMinutes: number;
-  /** Language the body is actually written in. */
   contentLang: Locale;
   translated: boolean;
+  cover: string | null;
+  mentions: string[];
 };
 
 export type Post = PostMeta & {
@@ -62,7 +59,6 @@ export function getSlugs(): string[] {
 
 const metaCache = new Map<Locale, PostMeta[]>();
 
-/** All posts for a language, newest first. Drawing numbers follow publication order: GMB-001 is the oldest. */
 export function getAllPosts(lang: Locale): PostMeta[] {
   const cached = metaCache.get(lang);
   if (cached) return cached;
@@ -81,6 +77,8 @@ export function getAllPosts(lang: Locale): PostMeta[] {
       readingMinutes: readingMinutes(source.content, contentLang),
       contentLang,
       translated: translation !== null || lang === defaultLocale,
+      cover: original.data.cover ? String(original.data.cover) : null,
+      mentions: (original.data.mentions as string[] | undefined) ?? [],
     };
   });
 
@@ -89,6 +87,12 @@ export function getAllPosts(lang: Locale): PostMeta[] {
   const posts = numbered.reverse();
   metaCache.set(lang, posts);
   return posts;
+}
+
+export function getPostSource(slug: string, lang: Locale): { meta: PostMeta; markdown: string } | null {
+  const meta = getAllPosts(lang).find((p) => p.slug === slug);
+  if (!meta) return null;
+  return { meta, markdown: readSource(slug, meta.contentLang)!.content };
 }
 
 export async function getPost(slug: string, lang: Locale): Promise<Post | null> {
@@ -106,13 +110,11 @@ export async function getPost(slug: string, lang: Locale): Promise<Post | null> 
     ...meta,
     html,
     toc,
-    // posts are newest first: "previous" is the older drawing
     prev: posts[index + 1] ?? null,
     next: posts[index - 1] ?? null,
   };
 }
 
-/** The letter that opens the drawing register: content/blog-intro/<lang>.md, falling back to English. */
 export async function getBlogIntro(lang: Locale): Promise<{ title: string; html: string }> {
   const dir = path.join(process.cwd(), "content", "blog-intro");
   const file = [lang, defaultLocale].map((l) => path.join(dir, `${l}.md`)).find((f) => fs.existsSync(f))!;

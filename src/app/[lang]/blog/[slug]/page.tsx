@@ -9,7 +9,7 @@ import { TitleBlock } from "@/components/blog/TitleBlock";
 import { fmt, formatDate, isLocale, localeLabels, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getAllPosts, getPost, getSlugs } from "@/lib/posts";
-import { person } from "@/content/profile";
+import { links, person } from "@/content/profile";
 import { SITE_URL, alternates, localePath } from "@/lib/site";
 import "@/styles/prose.css";
 
@@ -24,16 +24,22 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLocale(lang)) return {};
   const post = getAllPosts(lang).find((p) => p.slug === slug);
   if (!post) return {};
+  const path = `/blog/${slug}/`;
+  const images = post.cover ? [{ url: post.cover, width: 1200, height: 630, alt: post.title }] : undefined;
   return {
     title: post.title,
     description: post.summary,
     keywords: post.tags,
     authors: [{ name: person.name, url: SITE_URL }],
-    alternates: alternates(lang, `/blog/${slug}/`),
+    alternates: {
+      ...alternates(lang, path),
+      types: { "text/markdown": `${localePath(lang, path)}index.md`, "application/rss+xml": `/${lang}/feed.xml` },
+    },
     openGraph: {
       type: "article",
-      url: localePath(lang, `/blog/${slug}/`),
+      url: localePath(lang, path),
       siteName: person.name,
+      images,
       title: post.title,
       description: post.summary,
       publishedTime: post.date,
@@ -42,6 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       locale: localeLabels[lang].og,
       alternateLocale: locales.filter((l) => l !== lang).map((l) => localeLabels[l].og),
     },
+    twitter: { card: images ? "summary_large_image" : "summary", title: post.title, description: post.summary, images },
   };
 }
 
@@ -53,18 +60,20 @@ export default async function PostPage({ params }: { params: Promise<{ lang: str
   const dict = getDictionary(lang);
   const t = dict.blog;
   const url = `${SITE_URL}${localePath(lang, `/blog/${slug}/`)}`;
-  // Structured data so search engines read the post as an article, in the language it is written in.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.summary,
     datePublished: post.date,
+    dateModified: post.date,
+    image: post.cover ? `${SITE_URL}${post.cover}` : undefined,
+    mentions: post.mentions.map((repo) => ({ "@type": "SoftwareSourceCode", name: repo.split("/").at(-1), codeRepository: repo, url: repo })),
     inLanguage: localeLabels[post.contentLang].intl,
     keywords: post.tags.join(", "),
     url,
     mainEntityOfPage: url,
-    author: { "@type": "Person", name: person.name, url: SITE_URL },
+    author: { "@type": "Person", name: person.name, url: SITE_URL, sameAs: [links.github, links.linkedin] },
     isPartOf: { "@type": "Blog", url: `${SITE_URL}${localePath(lang, "/blog/")}` },
   };
 
